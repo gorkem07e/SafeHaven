@@ -9,7 +9,7 @@ export default function LoginScreen() {
 
   const handleLogin = () => {
     if (idNumber === '12345678900' && password === 'password') {
-      router.push('/map'); // Navigate to Map screen
+      router.push('/Map'); // Navigate to Map screen
     } else {
       alert('Invalid ID or Password');
     }

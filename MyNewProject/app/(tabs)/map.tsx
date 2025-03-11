@@ -75,12 +75,15 @@ export default function MapScreen() {
             />
           ))}
         </MapView>
+        </View>
 
         {/* Dropdown Menu */}
+        <View style={styles.menuContainer}>
         <Menu
           visible={visible}
           onDismiss={() => setVisible(false)}
           anchor={<Button onPress={() => setVisible(true)}>Options</Button>}
+          anchorPosition="top"
           contentStyle={styles.menuContent}>
           <Menu.Item onPress={() => Alert.alert('Emergency Contact', 'Calling emergency services...')} title="Emergency Contact" />
           <Menu.Item onPress={() => Alert.alert('Report an Issue', 'Issue reported successfully.')} title="Report an Issue" />
@@ -97,13 +100,16 @@ const styles = StyleSheet.create({
 
   menuContainer: {
     position: "absolute",
-    bottom: 30, // ✅ Place menu at bottom
-    left: "50%",
-    transform: [{ translateX: -50 }],
-    backgroundColor: "white",
-    padding: 10,
-    borderRadius: 10,
-    elevation: 5,
+    top: 10,  // ✅ Position it near the top
+    left: 10,  // ✅ Align it to the left side
+    zIndex: 1000,  // ✅ Ensure it is rendered above other UI elements
+    borderWidth: 2, // ✅ Border thickness  
+    borderColor: "#007AFF", // ✅ Border color (blue)  
+    borderRadius: 100, // ✅ Rounded edges  
+    paddingVertical: 5, // ✅ Padding for height  
+    paddingHorizontal:2.5, // ✅ Padding for width  
+    alignSelf: "flex-start", // ✅ Ensures it doesn't stretch  
+    backgroundColor: "white", // ✅ Background color
   },
   menuContent: {
     width: 220, // ✅ Adjust menu width
