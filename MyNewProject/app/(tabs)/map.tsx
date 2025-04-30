@@ -3,6 +3,9 @@ import { View, StyleSheet, ActivityIndicator, Alert } from 'react-native';
 import MapView, { Marker } from 'react-native-maps';
 import * as Location from 'expo-location';
 import { Menu, Button, Provider } from 'react-native-paper';
+import { Ionicons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
+import { TouchableOpacity } from 'react-native';
 
 export default function MapScreen() {
   const [location, setLocation] = useState<Location.LocationObjectCoords | null>(null);
@@ -10,8 +13,10 @@ export default function MapScreen() {
   const [loading, setLoading] = useState(true); // Track loading state
 
   const IOT_DEVICES = [
-    { id: 1, latitude: 37.785, longitude: -122.406, title: "Building A" },
-    { id: 2, latitude: 37.792, longitude: -122.417, title: "Building B" }
+    { id: 1, latitude: 36.8975, longitude: 30.7133, title: "Building A" },
+    { id: 2, latitude: 36.8980, longitude: 30.7180, title: "Building B" },
+    { id: 3, latitude: 36.8985, longitude: 30.7200, title: "Building C" },
+    { id: 4, latitude: 36.8990, longitude: 30.7240, title: "Building D" }
   ];
 
   useEffect(() => {

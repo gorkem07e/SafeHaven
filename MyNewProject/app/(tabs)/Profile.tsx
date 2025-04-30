@@ -1,19 +1,23 @@
 import React, { useState } from 'react';
 import { View, Text, Image, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
 import { Menu, Divider, Provider } from 'react-native-paper';
-
+import { Button } from 'react-native-paper';
+import { useRouter } from 'expo-router';
 
 const Profile = () => {
+  const router = useRouter();
+
+  const handleLogout = () => {
+    // You can also clear AsyncStorage or authentication tokens here
+    router.replace('/login'); // Navigate to login screen
+  };
   return (
     <Provider>
     <ScrollView style={styles.container}>
 
       {/* Profile Picture */}
       <View style={styles.profilePictureContainer}>
-        <Image
-          source={ { uri: 'https://st.depositphotos.com/2101611/3925/v/450/depositphotos_39258143-stock-illustration-businessman-avatar-profile-picture.jpg' } } // Replace with your image URL
-          style={styles.profilePicture}
-        />
+        <Image source={require('@/assets/images/avatar-profile-picture.jpg')} style={styles.profilePicture} />
       </View>
 
       {/* Personal Information */}
@@ -35,25 +39,46 @@ const Profile = () => {
 
         <Text style={styles.label}>Diseases:</Text>
         <Text style={styles.info}>None</Text>
+
+        <Text style={styles.label}>Beacon ID:</Text>
+        <Text style={styles.info}>123456789</Text>
+
+        <Text style={styles.label}>IOT ID:</Text>
+        <Text style={styles.info}>111222333</Text>
       </View>
 
       {/* Buttons */}
-      <View style={styles.buttonContainer}>
-        <TouchableOpacity style={styles.button}>
-          <Text style={styles.buttonText}>Parents</Text>
-        </TouchableOpacity>
+      <View style={styles.familyButtons}>
+          <Button mode="contained" style={styles.button}>Parents</Button>
+          <Button mode="contained" style={styles.button}>Children</Button>
+        </View>
 
-        <TouchableOpacity style={styles.button}>
-          <Text style={styles.buttonText}>Children</Text>
-        </TouchableOpacity>
+      <View style={styles.logoutContainer}>
+        <Button
+          mode="contained"
+          onPress={handleLogout}
+          style={styles.logoutButton}
+          labelStyle={{ color: 'white', fontWeight: 'bold' }}
+          buttonColor='red'
+        >
+          Log Out
+        </Button>
       </View>
+
+      
     </ScrollView>
   </Provider>
 );
 };
 
 const styles = StyleSheet.create({
+content: {
+  padding: 20,
+  paddingBottom: 80, // so button doesn’t overlap content
+},
+
 container: {
+  padding: 20,
   flex: 1,
   backgroundColor: '#fff',
 },
@@ -88,7 +113,7 @@ info: {
 },
 buttonContainer: {
   flexDirection: 'row',
-  justifyContent: 'space-around',
+  justifyContent: 'space-between',
   marginTop: 30,
   marginBottom: 20,
 },
@@ -102,6 +127,21 @@ button: {
 buttonText: {
   color: '#fff',
   fontSize: 16,
+},
+
+logoutContainer: {
+  marginTop: 20,
+  width: '100%',
+  color: 'red',
+},
+logoutButton: {
+  borderColor: 'red',
+},
+
+familyButtons: {
+  flexDirection: 'row',
+  justifyContent: 'space-around',
+  marginTop: 20,
 },
 });
 

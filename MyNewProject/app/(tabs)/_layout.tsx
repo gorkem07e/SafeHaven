@@ -1,10 +1,34 @@
 import { Tabs } from "expo-router"
+import { Image } from 'react-native';
 
 export default () => {
     return(
         <Tabs>
-            <Tabs.Screen name="Profile" />
-            <Tabs.Screen name="Maps" />
+            <Tabs.Screen name="Profile" 
+            options={{
+                title:'Profile',
+                tabBarIcon: ({ focused }) => (
+                    <Image
+                      source={require('@/assets/images/user-icon.png')}
+                      style={{
+                        tintColor: focused ? '#007AFF' : 'gray',
+                      }}
+                      resizeMode="contain"
+                    />)
+            }}/>
+            <Tabs.Screen name="Map"
+            options={{
+                title:'Map',
+                tabBarIcon: ({ focused }) => (
+                    <Image
+                      source={require('@/assets/images/location-icon.png')}
+                      style={{
+                        tintColor: focused ? '#007AFF' : 'gray',
+                      }}
+                      resizeMode="contain"
+                    />)
+            }} />
+
         </Tabs>
     );
 
