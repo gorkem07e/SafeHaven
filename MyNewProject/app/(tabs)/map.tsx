@@ -6,6 +6,7 @@ import { Menu, Button, Provider } from 'react-native-paper';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { TouchableOpacity } from 'react-native';
+import { Image } from 'react-native';
 
 export default function MapScreen() {
   const [location, setLocation] = useState<Location.LocationObjectCoords | null>(null);
@@ -87,7 +88,18 @@ export default function MapScreen() {
         <Menu
           visible={visible}
           onDismiss={() => setVisible(false)}
-          anchor={<Button onPress={() => setVisible(true)}>Options</Button>}
+          anchor={
+          <TouchableOpacity onPress={() => setVisible(true)} style={{borderWidth: 0.1, borderRadius: 100,backgroundColor: 'white', padding: 8 }}>
+            <Image
+              source={require('@/assets/images/settings_24px.png')}
+              style={{
+                width: 30,
+                height: 30,
+                tintColor: 'gray',
+              }}
+              resizeMode="contain"
+            />
+          </TouchableOpacity>}
           anchorPosition="top"
           contentStyle={styles.menuContent}>
           <Menu.Item onPress={() => Alert.alert('Emergency Contact', 'Calling emergency services...')} title="Emergency Contact" />
@@ -105,16 +117,15 @@ const styles = StyleSheet.create({
 
   menuContainer: {
     position: "absolute",
-    top: 10,  // ✅ Position it near the top
-    left: 10,  // ✅ Align it to the left side
-    zIndex: 1000,  // ✅ Ensure it is rendered above other UI elements
-    borderWidth: 2, // ✅ Border thickness  
-    borderColor: "#007AFF", // ✅ Border color (blue)  
-    borderRadius: 100, // ✅ Rounded edges  
-    paddingVertical: 5, // ✅ Padding for height  
-    paddingHorizontal:2.5, // ✅ Padding for width  
-    alignSelf: "flex-start", // ✅ Ensures it doesn't stretch  
-    backgroundColor: "white", // ✅ Background color
+    top: 10,
+    left: 10,
+    zIndex: 1000,
+    borderWidth: 0.1,          // ❌ No border
+    borderRadius: 100,       // ✅ Keep the rounded tap area
+    paddingVertical: 5,
+    paddingHorizontal: 5,
+    alignSelf: "flex-start",
+    backgroundColor: "transparent", // 🔥 Fully transparent background
   },
   menuContent: {
     width: 220, // ✅ Adjust menu width

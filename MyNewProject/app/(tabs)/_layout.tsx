@@ -28,6 +28,18 @@ export default () => {
                       resizeMode="contain"
                     />)
             }} />
+            <Tabs.Screen name="MyDevices" 
+            options={{
+                title:'My Devices',
+                tabBarIcon: ({ focused }) => (
+                    <Image
+                      source={require('@/assets/images/group-icon.png')}
+                      style={{
+                        tintColor: focused ? '#007AFF' : 'gray',
+                      }}
+                      resizeMode="contain"
+                    />)
+            }}/>
 
         </Tabs>
     );

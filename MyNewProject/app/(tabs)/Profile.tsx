@@ -47,11 +47,12 @@ const Profile = () => {
         <Text style={styles.info}>111222333</Text>
       </View>
 
-      {/* Buttons */}
+      {/* Buttons 
       <View style={styles.familyButtons}>
           <Button mode="contained" style={styles.button}>Parents</Button>
           <Button mode="contained" style={styles.button}>Children</Button>
         </View>
+        */}
 
       <View style={styles.logoutContainer}>
         <Button

@@ -59,20 +59,20 @@ const styles = StyleSheet.create({
   input: { width: '80%', padding: 10, margin: 10, backgroundColor: 'gray', borderRadius: 5 },
 
   logo: {
-    width: 300,             // Adjust width to your liking
-    height: 200,            // Adjust height proportionally
-    resizeMode: 'contain',  // Ensures it fits without distortion
-    alignSelf: 'center',    // Center horizontally
+    width: 300,             
+    height: 200,            
+    resizeMode: 'contain',  
+    alignSelf: 'center',    
     marginVertical: 0,
   },
 
   button: {
-    flex:1,
     backgroundColor: '#007AFF',
-    paddingVertical: 12,
-    paddingHorizontal: 20,
-    borderRadius: 8,
+    padding: 15,
+    borderRadius: 40,
+    width: '40%',
     alignItems: 'center',
+
   },
   
   buttonText: {
@@ -83,12 +83,13 @@ const styles = StyleSheet.create({
 
   rowButtons: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
+    
     marginTop: 50,
     paddingHorizontal: 10,
   },
 
   contactUs:{
+    marginTop: 50,
     marginBottom: 20,
   },
 });
