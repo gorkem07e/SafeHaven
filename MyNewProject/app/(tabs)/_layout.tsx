@@ -1,9 +1,14 @@
+
+import { TabBar } from "@/Components/TabBar";
 import { Tabs } from "expo-router"
 import { Image } from 'react-native';
+import React from 'react-native';
 
 export default () => {
     return(
-        <Tabs>
+        <Tabs 
+          tabBar={props=> <TabBar {...props}/>}
+        >
             <Tabs.Screen name="Profile" 
             options={{
                 title:'Profile',
