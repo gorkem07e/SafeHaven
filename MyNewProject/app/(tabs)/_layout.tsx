@@ -19,7 +19,18 @@ export default () => {
                         tintColor: focused ? '#007AFF' : 'gray',
                       }}
                       resizeMode="contain"
-                    />)
+                    />),
+
+                    headerTintColor: '#f4F5FC',
+                    headerTitleStyle: {
+                      fontSize: 20,
+                      fontWeight: '600',
+                    },
+                    headerStyle: {
+                      backgroundColor: '#8EBBFF',
+                      borderBottomWidth: 1,
+                      borderBottomColor: 'transparent',
+                    },
             }}/>
             <Tabs.Screen name="Map"
             options={{
@@ -31,11 +42,22 @@ export default () => {
                         tintColor: focused ? '#007AFF' : 'gray',
                       }}
                       resizeMode="contain"
-                    />)
+                    />),
+
+                    headerTintColor: '#f4F5FC',
+                    headerTitleStyle: {
+                      fontSize: 20,
+                      fontWeight: '600',
+                    },
+                    headerStyle: {
+                      backgroundColor: '#8EBBFF',
+                      borderBottomWidth: 1,
+                      borderBottomColor: 'transparent',
+                    },
             }} />
             <Tabs.Screen name="MyDevices" 
             options={{
-                title:'MyDevices',
+                title:'Devices',
                 tabBarIcon: ({ focused }) => (
                     <Image
                       source={require('@/assets/images/group-icon.png')}
@@ -43,7 +65,18 @@ export default () => {
                         tintColor: focused ? '#007AFF' : 'gray',
                       }}
                       resizeMode="contain"
-                    />)
+                    />),
+
+                    headerTintColor: '#f4F5FC',
+                    headerTitleStyle: {
+                      fontSize: 20,
+                      fontWeight: '600',
+                    },
+                    headerStyle: {
+                      backgroundColor: '#8EBBFF',
+                      borderBottomWidth: 1,
+                      borderBottomColor: 'transparent',
+                    },
             }}/>
 
         </Tabs>
