@@ -22,29 +22,25 @@ const Profile = () => {
 
       {/* Personal Information */}
       <View style={styles.infoContainer}>
-        <Text style={styles.label}>Name:</Text>
-        <Text style={styles.info}>John Doe</Text>
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>Personal Info</Text>
+          <Text style={styles.infoText}>Name: John</Text>
+          <Text style={styles.infoText}>Surname: Doe</Text>
+          <Text style={styles.infoText}>Age: 30</Text>
+          <Text style={styles.infoText}>Sex: Male</Text>
+          </View>
 
-        <Text style={styles.label}>Surname:</Text>
-        <Text style={styles.info}>Dodge</Text>
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>Health Info</Text>
+          <Text style={styles.infoText}>Blood Type: O Rh+</Text>
+          <Text style={styles.infoText}>Diseases: None</Text>
+        </View>
 
-        <Text style={styles.label}>Age:</Text>
-        <Text style={styles.info}>30</Text>
-
-        <Text style={styles.label}>Sex:</Text>
-        <Text style={styles.info}>Male</Text>
-
-        <Text style={styles.label}>Blood Type:</Text>
-        <Text style={styles.info}>O Rh+</Text>
-
-        <Text style={styles.label}>Diseases:</Text>
-        <Text style={styles.info}>None</Text>
-
-        <Text style={styles.label}>Beacon ID:</Text>
-        <Text style={styles.info}>123456789</Text>
-
-        <Text style={styles.label}>IOT ID:</Text>
-        <Text style={styles.info}>111222333</Text>
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>Device Info</Text>
+          <Text style={styles.infoText}>Beacon ID: 123456789</Text>
+          <Text style={styles.infoText}>IOT ID: 111222333</Text>
+        </View>
       </View>
 
       {/* Buttons 
@@ -75,13 +71,13 @@ const Profile = () => {
 const styles = StyleSheet.create({
 content: {
   padding: 20,
-  paddingBottom: 80, // so button doesn’t overlap content
+  paddingBottom: 80,
 },
 
 container: {
   padding: 20,
   flex: 1,
-  backgroundColor: '#fff',
+  backgroundColor: '#CCCCCC',
 },
 menuContainer: {
   alignItems: 'flex-end',
@@ -107,10 +103,12 @@ label: {
   fontSize: 16,
   fontWeight: 'bold',
   marginTop: 10,
+  color: '#F4F5FC'
 },
 info: {
   fontSize: 16,
   marginTop: 5,
+  color: '#F4F5FC'
 },
 buttonContainer: {
   flexDirection: 'row',
@@ -144,6 +142,31 @@ familyButtons: {
   justifyContent: 'space-around',
   marginTop: 20,
 },
+
+card: {
+  backgroundColor: '#24293E',
+  borderRadius: 12,
+  padding: 16,
+  marginVertical: 10,
+  shadowColor: '#000',
+  shadowOffset: { width: 0, height: 2 },
+  shadowOpacity: 0.1,
+  shadowRadius: 4,
+  elevation: 3,
+},
+cardTitle: {
+  fontSize: 18,
+  fontWeight: 'bold',
+  marginBottom: 8,
+  color:'#f4F5FC'
+},
+infoText: {
+  fontSize: 16,
+  marginBottom: 4,
+  color:'#f4F5FC'
+},
+
 });
+
 
 export default Profile

@@ -35,7 +35,7 @@ export default () => {
             }} />
             <Tabs.Screen name="MyDevices" 
             options={{
-                title:'My Devices',
+                title:'MyDevices',
                 tabBarIcon: ({ focused }) => (
                     <Image
                       source={require('@/assets/images/group-icon.png')}

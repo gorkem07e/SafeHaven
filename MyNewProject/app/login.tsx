@@ -18,7 +18,7 @@ export default function LoginScreen() {
   return (
     <View style={styles.container}>
       
-      <Image source={require('@/assets/images/SafeHavenLogo2.png')} style={styles.logo} />
+      <Image source={require('@/assets/images/SafeHavenLogo-Solid.png')} style={styles.logo} />
       
       <TextInput
         placeholder="ID Number"
@@ -54,9 +54,9 @@ export default function LoginScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: 'white' },
+  container: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#CCCCCC' },
 
-  input: { width: '80%', padding: 10, margin: 10, backgroundColor: 'gray', borderRadius: 5 },
+  input: { width: '80%', padding: 10, margin: 10, backgroundColor: '#24293E', borderRadius: 10, color: '#F4F5FC' },
 
   logo: {
     width: 300,             
@@ -67,7 +67,7 @@ const styles = StyleSheet.create({
   },
 
   button: {
-    backgroundColor: '#007AFF',
+    backgroundColor: '#8EBBFF',
     padding: 15,
     borderRadius: 40,
     width: '40%',
@@ -76,7 +76,7 @@ const styles = StyleSheet.create({
   },
   
   buttonText: {
-    color: 'white',
+    color: '#F4F5FC',
     fontSize: 16,
     fontWeight: 'bold',
   },
@@ -91,5 +91,6 @@ const styles = StyleSheet.create({
   contactUs:{
     marginTop: 50,
     marginBottom: 20,
+    color: '#F4F5FC'
   },
 });

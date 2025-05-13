@@ -1,20 +1,43 @@
-import { View, StyleSheet} from 'react-native';
+import { View, StyleSheet, LayoutChangeEvent} from 'react-native';
 import { useLinkBuilder, useTheme } from '@react-navigation/native';
 import { Text, PlatformPressable } from '@react-navigation/elements';
 import { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { Feather } from '@expo/vector-icons';
 import TabBarButton from './TabBarButton';
+import { useState } from 'react';
+import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 
 export function TabBar({ state, descriptors, navigation } : BottomTabBarProps) {
-    const { colors } = useTheme();
-    const { buildHref } = useLinkBuilder();
-    const icon = {
-        Profile: (props: any) => <Feather name='user' size={24} {...props}/>,
-        Map: (props: any) => <Feather name='map-pin' size={24} {...props}/>,
-        MyDevices: (props: any) => <Feather name='radio' size={24} {...props}/>,
-    };
+
+  const [dimensions, setDimensions]= useState({height:20, width:100});
+
+  const buttonWidth = dimensions.width / state.routes.length;
+  
+  const onTabbarLayout = (e:LayoutChangeEvent) => {
+    setDimensions({
+      height: e.nativeEvent.layout.height,
+      width: e.nativeEvent.layout.width,
+    });
+  };
+
+  const tabPositionX = useSharedValue(0);
+
+  const animatedStyle = useAnimatedStyle(() => {
+    return{
+      transform: [{translateX: tabPositionX.value }]
+    }
+  });
+
   return (
-    <View style={styles.tabbar}>
+    <View onLayout={onTabbarLayout} style={styles.tabbar}>
+      <Animated.View style={[animatedStyle, {
+        position: 'absolute',
+        backgroundColor: '#4d619f',
+        borderRadius: 30,
+        marginHorizontal: 12,
+        height: dimensions.height - 15,
+        width: buttonWidth - 25,
+      }]} />
       {state.routes.map((route, index) => {
         const { options } = descriptors[route.key];
         const label =
@@ -27,6 +50,7 @@ export function TabBar({ state, descriptors, navigation } : BottomTabBarProps) {
         const isFocused = state.index === index;
 
         const onPress = () => {
+          tabPositionX.value = withSpring(buttonWidth * index, {duration: 1500})
           const event = navigation.emit({
             type: 'tabPress',
             target: route.key,
@@ -54,6 +78,7 @@ export function TabBar({ state, descriptors, navigation } : BottomTabBarProps) {
                 isFocused={isFocused}
                 routeName={route.name}
                 color={isFocused ? '#007AFF' : 'gray'}
+                label={label}
             />
 /*
           <PlatformPressable
@@ -73,7 +98,7 @@ export function TabBar({ state, descriptors, navigation } : BottomTabBarProps) {
               {label}
             </Text>
           </PlatformPressable>
-          */        
+          */       
         );
       })}
     </View>
@@ -88,7 +113,7 @@ const styles = StyleSheet.create ({
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
-        backgroundColor: 'white',
+        backgroundColor: '#8EBBFF',
         marginHorizontal: 60,
         paddingVertical: 10,
         borderRadius: 35,
@@ -98,11 +123,12 @@ const styles = StyleSheet.create ({
         shadowOpacity: 0.2,
     },
 
+/*
     tabbarItem: {
         flex: 1,
         justifyContent: 'center',
         alignItems: 'center',
         gap: 5,
     }
-
+*/
 })
