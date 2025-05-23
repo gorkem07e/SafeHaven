@@ -14,6 +14,7 @@ export default function LoginScreen() {
       alert('Invalid ID or Password');
     }
   };
+ 
 
   return (
     <View style={styles.container}>
@@ -41,7 +42,7 @@ export default function LoginScreen() {
           <Text style={styles.buttonText}>Login</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.button} onPress={() => Linking.openURL('https://safehaven.com/signup')}>
+        <TouchableOpacity style={styles.button} onPress={() => router.push('/SignUp')}>
           <Text style={styles.buttonText}>Sign Up</Text>
         </TouchableOpacity>
       </View>
@@ -56,7 +57,7 @@ export default function LoginScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#CCCCCC' },
 
-  input: { width: '80%', padding: 10, margin: 10, backgroundColor: '#24293E', borderRadius: 10, color: '#F4F5FC' },
+  input: { width: '80%', padding: 10, margin: 10, backgroundColor: '#2b3d50', borderRadius: 10, color: '#F4F5FC' },
 
   logo: {
     width: 300,             
@@ -67,7 +68,7 @@ const styles = StyleSheet.create({
   },
 
   button: {
-    backgroundColor: '#8EBBFF',
+    backgroundColor: '#bb3a40',
     padding: 15,
     borderRadius: 40,
     width: '40%',
