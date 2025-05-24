@@ -61,7 +61,10 @@ export default function AddDeviceScreen() {
         onChangeText={setBeaconID}
       />
 
-      <Button title="Add Device" onPress={handleSubmit} />
+      <TouchableOpacity style={styles.saveButton} onPress={handleSubmit}>
+        <Text style={styles.saveButtonText}>Add Device</Text>
+      </TouchableOpacity>
+
     </View>
   );
 }
@@ -94,5 +97,18 @@ const styles = StyleSheet.create({
     left: 20,
     padding: 8,
     zIndex: 10,
+  },
+
+  saveButton: {
+    backgroundColor: '#bb3a40',
+    borderRadius: 8,
+    paddingVertical: 15,
+    alignItems: 'center',
+    marginTop: 30,
+  },
+  saveButtonText: {
+    color: '#FFF',
+    fontSize: 16,
+    fontWeight: 'bold',
   },
 });

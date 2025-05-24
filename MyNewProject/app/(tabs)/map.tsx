@@ -156,7 +156,7 @@ export default function MapScreen() {
                 <Marker
                   coordinate={{ latitude: device.latitude, longitude: device.longitude }}
                   title={device.title}
-                  image={require('@/assets/images/favicon.png')}
+                  image={require('@/assets/images/house_user_icon.png')}
                 />
                 <Circle
                   center={{ latitude: device.latitude, longitude: device.longitude }}
@@ -174,6 +174,7 @@ export default function MapScreen() {
               key={beacon.id}
               coordinate={{ latitude: beacon.latitude, longitude: beacon.longitude }}
               title={`Beacon - ${beacon.owner}`}
+              image={require('@/assets/images/location-icon.png')}
               icon={require('@/assets/images/location-icon.png')}
               
             >

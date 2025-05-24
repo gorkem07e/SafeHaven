@@ -4,6 +4,7 @@ import { Tabs } from "expo-router"
 import { Image } from 'react-native';
 import React from 'react-native';
 
+
 export default () => {
     return(
         <Tabs 
@@ -19,7 +20,7 @@ export default () => {
                       fontWeight: '600',
                     },
                     headerStyle: {
-                      backgroundColor: '#bb3a40',
+                      backgroundColor: '#9e363a',
                       borderBottomWidth: 1,
                       borderBottomColor: 'transparent',
                     },
@@ -34,7 +35,7 @@ export default () => {
                       fontWeight: '600',
                     },
                     headerStyle: {
-                      backgroundColor: '#bb3a40',
+                      backgroundColor: '#9e363a',
                       borderBottomWidth: 1,
                       borderBottomColor: 'transparent',
                     },
@@ -49,7 +50,7 @@ export default () => {
                       fontWeight: '600',
                     },
                     headerStyle: {
-                      backgroundColor: '#bb3a40',
+                      backgroundColor: '#9e363a',
                       borderBottomWidth: 1,
                       borderBottomColor: 'transparent',
                     },
