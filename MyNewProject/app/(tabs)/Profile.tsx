@@ -144,7 +144,7 @@ familyButtons: {
 },
 
 card: {
-  backgroundColor: '#24293E',
+  backgroundColor: '#141414',
   borderRadius: 12,
   padding: 16,
   marginVertical: 10,

@@ -1,6 +1,8 @@
 import { View, Text, StyleSheet, ScrollView } from 'react-native'
 import React from 'react'
-import { Provider } from 'react-native-paper'
+import { Provider, FAB } from 'react-native-paper'
+import { router, useRouter } from 'expo-router';
+
 
 const MyDevices = () => {
   return (
@@ -33,8 +35,17 @@ const MyDevices = () => {
             </View>
 
           </View>
+          
 
       </ScrollView>
+
+      <FAB
+        style={styles.fab}
+        label="Add Device"
+        onPress={() => router.push('/add-device')}
+      />
+    
+
     </Provider>
   )
 };
@@ -52,7 +63,7 @@ const styles = StyleSheet.create({
   },
 
   card: {
-    backgroundColor: '#24293E',
+    backgroundColor: '#141414',
     borderRadius: 12,
     padding: 16,
     marginVertical: 10,
@@ -72,6 +83,17 @@ const styles = StyleSheet.create({
     fontSize: 16,
     marginBottom: 4,
     color:'#f4F5FC'
+  },
+   fab: {
+    position: 'absolute',
+    bottom: 95, // above the tab bar
+    alignSelf: 'center', // centers it horizontally
+    backgroundColor: '#bb3a40',
+    elevation: 6,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.3,
+    shadowRadius: 4,
   },
 
 });
