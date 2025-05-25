@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { View, StyleSheet, ActivityIndicator, Alert, TouchableOpacity, Image, Text  } from 'react-native';
+import { View, StyleSheet, ActivityIndicator, Alert, TouchableOpacity, Image, Text, Linking  } from 'react-native';
 import MapView, { Marker, Circle, Callout  } from 'react-native-maps';
 import * as Location from 'expo-location';
 import { Menu, Button, Provider } from 'react-native-paper';
@@ -175,7 +175,7 @@ export default function MapScreen() {
               coordinate={{ latitude: beacon.latitude, longitude: beacon.longitude }}
               title={`Beacon - ${beacon.owner}`}
               image={require('@/assets/images/location-icon.png')}
-              icon={require('@/assets/images/location-icon.png')}
+              //icon={require('@/assets/images/location-icon.png')}
               
             >
               <Callout>
@@ -197,7 +197,7 @@ export default function MapScreen() {
           anchor={
           <TouchableOpacity onPress={() => setVisible(true)} style={{borderWidth: 0.1, borderRadius: 100,backgroundColor: 'white', padding: 8 }}>
             <Image
-              source={require('@/assets/images/settings_24px.png')}
+              source={require('@/assets/images/bell_icon.png')}
               style={{
                 width: 30,
                 height: 30,
@@ -208,7 +208,23 @@ export default function MapScreen() {
           </TouchableOpacity>}
           anchorPosition="top"
           contentStyle={styles.menuContent}>
-          <Menu.Item onPress={() => Alert.alert('Emergency Contact', 'Calling emergency services...')} title="Emergency Contact" />
+          <Menu.Item
+            onPress={() => {
+              Alert.alert(
+                'Emergency Contact',
+                'Do you want to call emergency services (112)?',
+                [
+                  { text: 'Cancel', style: 'cancel' },
+                  {
+                    text: 'Call',
+                    onPress: () => Linking.openURL('tel:112'),
+                    style: 'destructive',
+                  },
+                ]
+              );
+            }}
+            title="Emergency Contact"
+          />
           <Menu.Item onPress={() => Alert.alert('Report an Issue', 'Issue reported successfully.')} title="Report an Issue" />
         </Menu>
       </View>

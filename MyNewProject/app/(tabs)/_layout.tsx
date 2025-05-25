@@ -24,6 +24,7 @@ export default () => {
                       borderBottomWidth: 1,
                       borderBottomColor: 'transparent',
                     },
+                    headerTitleAlign: 'center', // 👈 this aligns the title to center on Android
             }}/>
             <Tabs.Screen name="Map"
             options={{
@@ -39,6 +40,7 @@ export default () => {
                       borderBottomWidth: 1,
                       borderBottomColor: 'transparent',
                     },
+                    headerTitleAlign: 'center', // 👈 this aligns the title to center on Android
             }} />
             <Tabs.Screen name="MyDevices" 
             options={{
@@ -54,6 +56,7 @@ export default () => {
                       borderBottomWidth: 1,
                       borderBottomColor: 'transparent',
                     },
+                    headerTitleAlign: 'center', // 👈 this aligns the title to center on Android
             }}/>
 
         </Tabs>

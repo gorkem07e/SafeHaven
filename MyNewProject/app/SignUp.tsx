@@ -7,12 +7,11 @@ export default function SignUpScreen() {
   const router = useRouter();
   const [name, setName] = useState('');
   const [surname, setSurname] = useState('');
-  const [idNumber, setIdNumber] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
   const handleCreateAccount = () => {
-    if (!name || !surname || !idNumber || !email || !password) {
+    if (!name || !surname || !email || !password) {
       Alert.alert('Missing Info', 'Please fill all the required information.');
     } else {
       Alert.alert('Success', 'Account Created!', [
@@ -46,14 +45,6 @@ export default function SignUpScreen() {
         placeholder="Surname"
         value={surname}
         onChangeText={setSurname}
-        style={styles.input}
-        placeholderTextColor="#aaa"
-      />
-      <TextInput
-        placeholder="ID Number"
-        value={idNumber}
-        onChangeText={setIdNumber}
-        keyboardType="numeric"
         style={styles.input}
         placeholderTextColor="#aaa"
       />
@@ -106,11 +97,11 @@ const styles = StyleSheet.create({
   },
 
   input: {
-    backgroundColor: '#2b3d50',
+    backgroundColor: '#F4F5FC',
     borderRadius: 10,
     padding: 12,
     marginBottom: 15,
-    color: '#F4F5FC',
+    color: 'black',
   },
 
   button: {

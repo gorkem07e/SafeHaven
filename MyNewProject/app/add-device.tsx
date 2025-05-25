@@ -35,28 +35,28 @@ export default function AddDeviceScreen() {
       <TextInput
         style={styles.input}
         placeholder="Enter Name"
-        placeholderTextColor="#888"
+        placeholderTextColor="#aaa"
         value={name}
         onChangeText={setName}
       />
       <TextInput
         style={styles.input}
         placeholder="Enter Surname"
-        placeholderTextColor="#888"
+        placeholderTextColor="#aaa"
         value={surname}
         onChangeText={setSurname}
       />
       <TextInput
         style={styles.input}
         placeholder="Enter ID Number"
-        placeholderTextColor="#888"
+        placeholderTextColor="#aaa"
         value={idNumber}
         onChangeText={setIdNumber}
       />
       <TextInput
         style={styles.input}
         placeholder="Enter Beacon ID"
-        placeholderTextColor="#888"
+        placeholderTextColor="#aaa"
         value={beaconID}
         onChangeText={setBeaconID}
       />
@@ -90,6 +90,7 @@ const styles = StyleSheet.create({
     padding: 12,
     marginBottom: 16,
     color: '#fff',
+    backgroundColor:'#F4F5FC'
   },
   backButton: {
     position: 'absolute',
