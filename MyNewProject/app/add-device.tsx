@@ -1,34 +1,56 @@
-import { View, Text, TextInput, Button, StyleSheet, Alert, TouchableOpacity } from 'react-native';
-import { useState } from 'react';
-import { useRouter } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
+import {
+  View,
+  Text,
+  TextInput,
+  Button,
+  StyleSheet,
+  Alert,
+  TouchableOpacity,
+} from "react-native";
+import { useState } from "react";
+import { useRouter } from "expo-router";
+import { Ionicons } from "@expo/vector-icons";
+import { addDoc, collection, doc, setDoc } from 'firebase/firestore';
+import { db } from "@/firebaseConfig";
 
 export default function AddDeviceScreen() {
   const router = useRouter();
-  const [name, setName] = useState('');
-  const [surname, setSurname] = useState('');
-  const [idNumber, setIdNumber] = useState('');
-  const [beaconID, setBeaconID] = useState('');
+  const [name, setName] = useState("");
+  const [surname, setSurname] = useState("");
+  const [beaconID, setBeaconID] = useState("");
 
-  const handleSubmit = () => {
-    if (!name || !surname) {
-      Alert.alert('Please enter both name and surname.');
+  const handleSubmit = async () => {
+    if (!name || !surname  || !beaconID) {
+      Alert.alert("Please enter both name and surname.");
       return;
     }
+    const beaconLat = 30 + Math.random() * 2;
+    const beaconLng = 36 + Math.random() * 2;
 
-    // You can later store this in context or send to backend
-    console.log('New device/person added:', { name, surname });
-
-    Alert.alert('Success', `Added ${name} ${surname}!`);
-    router.back(); // Go back to MyDevices screen
+    try {
+      const beaconRef = await addDoc(collection(db, "Beacons"), {
+        location: {
+          lat: beaconLat,
+          lng: beaconLng,
+        },
+        //TODO: oğuz buraya ne yazcak baksana
+        ownerID:'test-owner',
+      }
+    );
+      Alert.alert("Beacon basarıyla eklendi.");
+      router.push("/(tabs)/MyDevices");
+    } catch (error) {
+      console.error("Beacon veya wristband eklenirken hata:", error);
+      Alert.alert("Please enter both name and surname.");
+    }
   };
+
 
   return (
     <View style={styles.container}>
-
-        <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
-            <Ionicons name="arrow-back" size={24} color="#bb3a40" />
-        </TouchableOpacity>
+      <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
+        <Ionicons name="arrow-back" size={24} color="#bb3a40" />
+      </TouchableOpacity>
 
       <Text style={styles.title}>Add New Person</Text>
 
@@ -48,13 +70,6 @@ export default function AddDeviceScreen() {
       />
       <TextInput
         style={styles.input}
-        placeholder="Enter ID Number"
-        placeholderTextColor="#888"
-        value={idNumber}
-        onChangeText={setIdNumber}
-      />
-      <TextInput
-        style={styles.input}
         placeholder="Enter Beacon ID"
         placeholderTextColor="#888"
         value={beaconID}
@@ -64,7 +79,6 @@ export default function AddDeviceScreen() {
       <TouchableOpacity style={styles.saveButton} onPress={handleSubmit}>
         <Text style={styles.saveButtonText}>Add Device</Text>
       </TouchableOpacity>
-
     </View>
   );
 }
@@ -73,26 +87,26 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     padding: 20,
-    backgroundColor: '#141414',
-    justifyContent: 'center',
+    backgroundColor: "#141414",
+    justifyContent: "center",
   },
   title: {
     fontSize: 22,
-    color: '#fff',
+    color: "#fff",
     marginBottom: 24,
-    fontWeight: 'bold',
-    alignSelf: 'center',
+    fontWeight: "bold",
+    alignSelf: "center",
   },
   input: {
     borderWidth: 1,
-    borderColor: '#666',
+    borderColor: "#666",
     borderRadius: 10,
     padding: 12,
     marginBottom: 16,
-    color: '#fff',
+    color: "#fff",
   },
   backButton: {
-    position: 'absolute',
+    position: "absolute",
     top: 50,
     left: 20,
     padding: 8,
@@ -100,15 +114,15 @@ const styles = StyleSheet.create({
   },
 
   saveButton: {
-    backgroundColor: '#bb3a40',
+    backgroundColor: "#bb3a40",
     borderRadius: 8,
     paddingVertical: 15,
-    alignItems: 'center',
+    alignItems: "center",
     marginTop: 30,
   },
   saveButtonText: {
-    color: '#FFF',
+    color: "#FFF",
     fontSize: 16,
-    fontWeight: 'bold',
+    fontWeight: "bold",
   },
 });
