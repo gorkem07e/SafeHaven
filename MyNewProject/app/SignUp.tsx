@@ -2,6 +2,9 @@ import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, Image, Alert } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
+import { auth, db } from "../firebaseConfig";
+import { createUserWithEmailAndPassword, prodErrorMap, signInWithEmailAndPassword } from 'firebase/auth'
+import { doc, setDoc } from 'firebase/firestore';
 
 export default function SignUpScreen() {
   const router = useRouter();
@@ -11,18 +14,26 @@ export default function SignUpScreen() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
-  const handleCreateAccount = () => {
-    if (!name || !surname || !idNumber || !email || !password) {
-      Alert.alert('Missing Info', 'Please fill all the required information.');
-    } else {
-      Alert.alert('Success', 'Account Created!', [
-        {
-          text: 'OK',
-          onPress: () => router.replace('/login') // or `router.push('/login')` if you want backstack
-        }
-      ]);
+  const handleCreateAccount = async () => {
+    try {
+      // Kullanıcıyı Firebase Authentication'a kaydet
+      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+      const user = userCredential.user;
+      console.log("Kullanıcı Kaydı Başarılı:", user);
+
+      // Firestore'a kullanıcı bilgilerini kaydet
+      await setDoc(doc(db, 'Users', user.uid), {
+        email: email,
+        createdAt: new Date(), // İsteğe bağlı: Kayıt tarihini ekleyebilirsiniz
+      });
+
+      router.replace('/login');
+    } catch (err) {
+      console.log(err)
+      alert('Sign in failed: ' + err);
     }
-  };
+  }
+
 
   return (
     <View style={styles.container}>

@@ -25,9 +25,9 @@ export default () => {
                       borderBottomColor: 'transparent',
                     },
             }}/>
-            <Tabs.Screen name="Map"
+            <Tabs.Screen name="map"
             options={{
-                title:'Map',
+                title:'map',
 
                     headerTintColor: '#f4F5FC',
                     headerTitleStyle: {

@@ -39,11 +39,11 @@ const TabBarButton = ({onPress, onLongPress, isFocused, routeName, color, label}
                 onLongPress={onLongPress}
                 style={styles.tabbarItem}
               >
-                <Animated.View style={animatedIconStyle}>
+                {/* <Animated.View style={animatedIconStyle}>
                   {icon[routeName]({
                       color: isFocused ? '#FBFFF4' : 'gray', 
                   })}
-                </Animated.View>
+                </Animated.View> */}
                 
                 <Animated.Text style={[{ color: isFocused ? '#007AFF' : 'gray', }, animatedTextStyle]}>
                   {label}
