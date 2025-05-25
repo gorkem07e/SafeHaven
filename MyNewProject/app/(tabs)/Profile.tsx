@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, Image, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
+import { View, Text, Image, StyleSheet, TouchableOpacity, ScrollView, Alert } from 'react-native';
 import { Menu, Divider, Provider } from 'react-native-paper';
 import { Button } from 'react-native-paper';
 import { useRouter } from 'expo-router';
@@ -8,9 +8,22 @@ const Profile = () => {
   const router = useRouter();
 
   const handleLogout = () => {
-    // You can also clear AsyncStorage or authentication tokens here
-    router.replace('/login'); // Navigate to login screen
-  };
+  Alert.alert(
+    'Log Out',
+    'Are you sure you want to log out?',
+    [
+      { text: 'Cancel', style: 'cancel' },
+      {
+        text: 'Log Out',
+        style: 'destructive',
+        onPress: () => {
+          // Clear tokens, AsyncStorage, etc. here if needed
+          router.replace('/login');
+        },
+      },
+    ]
+  );
+};
   return (
     <Provider>
     <ScrollView style={styles.container} contentContainerStyle={{ paddingBottom: 150 }}>
