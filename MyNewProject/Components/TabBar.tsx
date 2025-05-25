@@ -32,7 +32,7 @@ export function TabBar({ state, descriptors, navigation } : BottomTabBarProps) {
     <View onLayout={onTabbarLayout} style={styles.tabbar}>
       <Animated.View style={[animatedStyle, {
         position: 'absolute',
-        backgroundColor: '#4d619f',
+        backgroundColor: '#bb3a40',
         borderRadius: 30,
         marginHorizontal: 12,
         height: dimensions.height - 15,
@@ -77,7 +77,7 @@ export function TabBar({ state, descriptors, navigation } : BottomTabBarProps) {
                 onLongPress={onLongPress}
                 isFocused={isFocused}
                 routeName={route.name}
-                color={isFocused ? '#007AFF' : 'gray'}
+                color={isFocused ? '#bb3a40' : 'gray'}
                 label={label}
             />
 /*
@@ -109,11 +109,11 @@ const styles = StyleSheet.create ({
 
     tabbar:{
         position: 'absolute',
-        bottom: 50,
+        bottom: 25,
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
-        backgroundColor: '#8EBBFF',
+        backgroundColor: '#141414',
         marginHorizontal: 60,
         paddingVertical: 10,
         borderRadius: 35,

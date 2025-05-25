@@ -1,18 +1,8 @@
 import React, { useState } from 'react';
-import {
-  View,
-  Text,
-  TextInput,
-  StyleSheet,
-  Image,
-  TouchableOpacity,
-  Alert,
-  Linking,
-} from 'react-native';
+import { View, Text, TextInput, Button, StyleSheet, Image, Linking, TouchableOpacity, Alert } from 'react-native';
 import { useRouter } from 'expo-router';
 import { signInWithEmailAndPassword } from 'firebase/auth';
-import { auth } from "../firebaseConfig";
-
+import { auth } from '../firebaseConfig'; // doğru yolu ver
 
 export default function LoginScreen() {
   const router = useRouter();
@@ -20,27 +10,17 @@ export default function LoginScreen() {
   const [password, setPassword] = useState('');
 
   const handleLogin = async () => {
-    if (!email || !password) {
-      Alert.alert('Hata', 'Email ve şifre boş olamaz!');
-      return;
-    }
     try {
-      const userCredential = await signInWithEmailAndPassword(auth, email, password);
-      console.log('Giriş başarılı:', userCredential.user);
-      router.push('/Profile');
+      await signInWithEmailAndPassword(auth, email, password);
+      router.push('/Profile'); // Başarılı giriş sonrası yönlendirme
     } catch (error) {
-      console.error(error);
-      Alert.alert('Giriş hatası', 'Email veya şifre yanlış.');
+      Alert.alert('Login Failed', error.message);
     }
   };
- 
 
   return (
     <View style={styles.container}>
-      <Image
-        source={require('@/assets/images/SafeHavenLogo-Solid.png')}
-        style={styles.logo}
-      />
+      <Image source={require('@/assets/images/SafeHavenLogo-Solid.png')} style={styles.logo} />
 
       <TextInput
         placeholder="Email"
@@ -70,13 +50,13 @@ export default function LoginScreen() {
       </View>
 
       <View style={styles.contactUs}>
-        <TouchableOpacity onPress={() => Linking.openURL('https://safehaven.com/contactus')}>
-          <Text style={{ color: 'grey' }}>Contact Us</Text>
-        </TouchableOpacity>
+        <Button title="Contact Us" color="grey" onPress={() => Linking.openURL('https://safehaven.com/contactus')} />
       </View>
     </View>
   );
 }
+
+
 
 const styles = StyleSheet.create({
   container: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#CCCCCC' },
@@ -84,10 +64,10 @@ const styles = StyleSheet.create({
   input: { width: '80%', padding: 10, margin: 10, backgroundColor: '#2b3d50', borderRadius: 10, color: '#F4F5FC' },
 
   logo: {
-    width: 300,
-    height: 200,
-    resizeMode: 'contain',
-    alignSelf: 'center',
+    width: 300,             
+    height: 200,            
+    resizeMode: 'contain',  
+    alignSelf: 'center',    
     marginVertical: 0,
   },
 
@@ -97,9 +77,9 @@ const styles = StyleSheet.create({
     borderRadius: 40,
     width: '40%',
     alignItems: 'center',
-    marginHorizontal: 5,
-  },
 
+  },
+  
   buttonText: {
     color: '#F4F5FC',
     fontSize: 16,
@@ -108,12 +88,14 @@ const styles = StyleSheet.create({
 
   rowButtons: {
     flexDirection: 'row',
+    
     marginTop: 50,
     paddingHorizontal: 10,
   },
 
-  contactUs: {
+  contactUs:{
     marginTop: 50,
     marginBottom: 20,
+    color: '#F4F5FC'
   },
 });

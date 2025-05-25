@@ -8,10 +8,11 @@ export default function SignUpScreen() {
   const [name, setName] = useState('');
   const [surname, setSurname] = useState('');
   const [idNumber, setIdNumber] = useState('');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
   const handleCreateAccount = () => {
-    if (!name || !surname || !idNumber || !password) {
+    if (!name || !surname || !idNumber || !email || !password) {
       Alert.alert('Missing Info', 'Please fill all the required information.');
     } else {
       Alert.alert('Success', 'Account Created!', [
@@ -26,7 +27,7 @@ export default function SignUpScreen() {
   return (
     <View style={styles.container}>
 
-      {/* 🔙 Custom Back Button */}
+      {/* 🔙 Back Button */}
       <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
         <Ionicons name="arrow-back" size={24} color="#bb3a40" />
       </TouchableOpacity>
@@ -53,6 +54,13 @@ export default function SignUpScreen() {
         value={idNumber}
         onChangeText={setIdNumber}
         keyboardType="numeric"
+        style={styles.input}
+        placeholderTextColor="#aaa"
+      />
+      <TextInput
+        placeholder="Email"
+        value={email}
+        onChangeText={setEmail}
         style={styles.input}
         placeholderTextColor="#aaa"
       />

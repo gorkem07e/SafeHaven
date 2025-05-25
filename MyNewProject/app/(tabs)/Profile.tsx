@@ -13,11 +13,23 @@ const Profile = () => {
   };
   return (
     <Provider>
-    <ScrollView style={styles.container}>
+    <ScrollView style={styles.container} contentContainerStyle={{ paddingBottom: 150 }}>
 
       {/* Profile Picture */}
       <View style={styles.profilePictureContainer}>
         <Image source={require('@/assets/images/avatar-profile-picture.jpg')} style={styles.profilePicture} />
+      </View>
+
+      {/* Edit Profile Button */}
+      <View style={{ alignItems: 'center', marginBottom: 1, marginTop:20 }}>
+        <Button
+          mode="outlined"
+          onPress={() => router.push('/profileSettings')}
+          style={{borderColor:'#bb3a40', backgroundColor:'#bb3a40' }}
+          labelStyle={{ color: 'white', fontWeight: 'bold' }}
+        >
+          Edit Profile
+        </Button>
       </View>
 
       {/* Personal Information */}
@@ -144,7 +156,7 @@ familyButtons: {
 },
 
 card: {
-  backgroundColor: '#24293E',
+  backgroundColor: '#141414',
   borderRadius: 12,
   padding: 16,
   marginVertical: 10,
@@ -165,6 +177,7 @@ infoText: {
   marginBottom: 4,
   color:'#f4F5FC'
 },
+
 
 });
 
