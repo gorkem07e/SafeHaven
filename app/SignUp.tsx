@@ -22,6 +22,7 @@ export default function SignUpScreen() {
 
       // Firestore'a kullanıcı bilgilerini kaydet
       await setDoc(doc(db, 'Users', user.uid), {
+        fullName: `${name.trim()} ${surname.trim()}`.trim(),
         email: email,
         createdAt: new Date(), // İsteğe bağlı: Kayıt tarihini ekleyebilirsiniz
       });

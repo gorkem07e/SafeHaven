@@ -60,8 +60,6 @@ Bu, projenin bütün tasarımıdır. Tamamı bu depoda uygulanmış değildir.
 
 Bilinen eksikler:
 
-- Kayıt ekranındaki ad ve soyad kaydedilmiyor; ad, profil düzenleme ekranından girilmeli.
-- **Log Out** giriş ekranına döner ama Firebase oturumunu kapatmaz.
 - **Report an Issue** yalnızca bir onay mesajı gösterir, bildirim göndermez.
 - Arayüzde Türkçe ve İngilizce yazılar karışık.
 
