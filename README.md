@@ -1,71 +1,75 @@
 <p align="center">
-  <img src="docs/images/logo.png" alt="SafeHaven logosu" width="160">
+  <img src="docs/images/logo.png" alt="SafeHaven logo" width="160">
 </p>
 
 <h1 align="center">SafeHaven</h1>
 
-<p align="center">Deprem gibi acil durumlar için BLE tabanlı konum takip ve müdahale sistemi: mobil uygulama</p>
+<p align="center">A BLE-based location tracking and response system for emergencies such as earthquakes: mobile app</p>
 
-SafeHaven, afet anında ailelerin yakınlarını takip etmesine ve kurtarma ekiplerinin önceliklendirme yapmasına yardımcı olmak için tasarlanmış bir ekip projesidir. Fikir, kişilerin taktığı Bluetooth Low Energy (BLE) bilekliklerin yaydığı sinyallerin toplanıp bir şehir haritasında gösterilmesine dayanır.
+<p align="center">
+  <b>English</b> · <a href="README.tr.md">Türkçe</a>
+</p>
 
-Bu depo projenin **mobil uygulamasını** içerir (Expo / React Native). Uygulama bir prototiptir; neyin çalıştığı [Durum](#durum) bölümünde açıkça yazıyor.
+SafeHaven is a team project designed to help families keep track of their loved ones during a disaster and to help rescue teams set priorities. The idea is to collect the signals sent by Bluetooth Low Energy (BLE) wristbands that people wear and show them on a city map.
 
-## Ekran görüntüleri
+This repository contains the project's **mobile app** (Expo / React Native). The app is a prototype; the [Status](#status) section states clearly what works.
 
-| Giriş | Kayıt | Yoğunluk haritası | Bina bilgisi | Kişi bilgisi |
+## Screenshots
+
+| Login | Sign up | Density map | Building info | Person info |
 |---|---|---|---|---|
-| <img src="docs/images/giris.jpg" width="160" alt="Giriş ekranı"> | <img src="docs/images/kayit.jpg" width="160" alt="Kayıt ekranı"> | <img src="docs/images/harita.jpg" width="160" alt="Binaların çevresinde yoğunluğa göre renklenen harita"> | <img src="docs/images/harita-bina.jpg" width="160" alt="Haritada bina etiketi"> | <img src="docs/images/harita-kisi.jpg" width="160" alt="Haritada bileklik sahibinin bilgisi"> |
+| <img src="docs/images/giris.jpg" width="160" alt="Login screen"> | <img src="docs/images/kayit.jpg" width="160" alt="Sign-up screen"> | <img src="docs/images/harita.jpg" width="160" alt="Map with areas around buildings colored by density"> | <img src="docs/images/harita-bina.jpg" width="160" alt="Building label on the map"> | <img src="docs/images/harita-kisi.jpg" width="160" alt="Wristband owner's details on the map"> |
 
-Aşağıdaki görüntüler örnek verili önceki sürümden. Güncel kodda yerleşim benzer; alanlar ve bazı yazılar farklıdır, veriler Firebase'den gelir.
+The images below are from an earlier version with sample data. The layout is similar in the current code; the fields and some of the text differ, and the data comes from Firebase.
 
-| Profil | Profil düzenleme | Cihazlar | Cihaz ekleme | Acil arama |
+| Profile | Edit profile | Devices | Add device | Emergency call |
 |---|---|---|---|---|
-| <img src="docs/images/profil.jpg" width="160" alt="Profil ekranı"> | <img src="docs/images/profil-duzenle.jpg" width="160" alt="Profil düzenleme ekranı"> | <img src="docs/images/cihazlar.jpg" width="160" alt="Kayıtlı cihazlar listesi"> | <img src="docs/images/cihaz-ekle.jpg" width="160" alt="Cihaz ekleme formu"> | <img src="docs/images/acil-arama.jpg" width="160" alt="112 arama onayı"> |
+| <img src="docs/images/profil.jpg" width="160" alt="Profile screen"> | <img src="docs/images/profil-duzenle.jpg" width="160" alt="Edit profile screen"> | <img src="docs/images/cihazlar.jpg" width="160" alt="List of registered devices"> | <img src="docs/images/cihaz-ekle.jpg" width="160" alt="Add device form"> | <img src="docs/images/acil-arama.jpg" width="160" alt="112 call confirmation"> |
 
-## Özellikler
+## Features
 
-- **Hesap:** e-posta ve şifreyle kayıt ve giriş (Firebase Authentication)
-- **Profil:** ad, acil durum kişisi, sağlık sorunları, beacon ve bileklik numarası; galeriden profil fotoğrafı yükleme
-- **Bileklikler:** bileklik ekleme, listeleme ve silme; her kullanıcı kendi kayıtlarını görür
-- **Harita:** binalar, bileklikler ve kullanıcının konumu
-- **Yoğunluk renkleri:** her binanın 200 metre çevresindeki sinyal sayısına göre alan boyanır
+- **Account:** sign up and log in with e-mail and password (Firebase Authentication)
+- **Profile:** name, emergency contact, health issues, beacon and wristband number; profile photo upload from the gallery
+- **Wristbands:** add, list and delete wristbands; each user sees their own records
+- **Map:** buildings, wristbands and the user's location
+- **Density colors:** the area around each building is colored by the number of signals within 200 meters
 
-  | Sinyal sayısı | Renk |
+  | Number of signals | Color |
   |---|---|
-  | 15 ve üzeri | Kırmızı |
-  | 10–14 | Turuncu |
-  | 1–9 | Sarı |
-  | 0 | Yeşil |
+  | 15 or more | Red |
+  | 10–14 | Orange |
+  | 1–9 | Yellow |
+  | 0 | Green |
 
-- **Acil arama:** haritadaki zil menüsünden onaylı 112 araması
+- **Emergency call:** call 112, the emergency number in Turkey, from the bell menu on the map, with confirmation
 
-## Sistem nasıl tasarlandı
+## How the system was designed
 
-1. BLE bileklikler benzersiz sinyaller yayar.
-2. Mobil uygulama sinyalleri yakalar ve cihazda saklar.
-3. İnternet varsa veriler buluta aktarılır.
-4. Web paneli, algılanan kişileri canlı şehir haritasında yetkililere gösterir.
+1. BLE wristbands send unique signals.
+2. The mobile app picks up the signals and stores them on the device.
+3. When there is an internet connection, the data is sent to the cloud.
+4. A web panel shows the detected people to the authorities on a live city map.
 
-Bu, projenin bütün tasarımıdır. Tamamı bu depoda uygulanmış değildir.
+This is the design of the whole project. Not all of it is implemented in this repository.
 
-## Durum
+## Status
 
-| Bölüm | Durum |
+| Part | Status |
 |---|---|
-| Kayıt, giriş, profil, bileklik kayıtları | Firebase'e bağlı |
-| Harita ve yoğunluk hesabı | Çalışıyor, bina ve sinyaller koddaki **örnek veriler** |
-| BLE sinyallerini tarama | Bu depoda yok |
-| Çevrimdışı saklama ve eşitleme | Bu depoda yok |
-| Kurtarma ekipleri için web paneli | Bu depoda yok |
+| Sign-up, login, profile, wristband records | Connected to Firebase |
+| Map and density calculation | Working; the buildings and signals are **sample data** in the code |
+| Scanning for BLE signals | Not in this repository |
+| Offline storage and sync | Not in this repository |
+| Web panel for rescue teams | Not in this repository |
 
-Bilinen eksikler:
+Known gaps:
 
-- **Report an Issue** yalnızca bir onay mesajı gösterir, bildirim göndermez.
-- Arayüzde Türkçe ve İngilizce yazılar karışık.
+- **Report an Issue** only shows a confirmation message; it does not send a report.
+- The interface mixes Turkish and English text.
 
-## Kurulum
+## Setup
 
-Gerekenler: Node.js 20 veya üzeri ve npm.
+Requirements: Node.js 20 or later and npm.
 
 ```bash
 git clone https://github.com/gorkem07e/SafeHaven.git
@@ -74,46 +78,46 @@ npm ci
 npx expo start
 ```
 
-Terminaldeki QR kodu telefonda açın ya da Android için `a`, iOS için `i` tuşuna basın.
+Scan the QR code in the terminal with your phone, or press `a` for Android or `i` for iOS.
 
-- Proje **Expo SDK 53** kullanır. Telefondaki Expo Go bu sürümü desteklemiyorsa SDK 53 uyumlu Expo Go veya bir geliştirme derlemesi (`npx expo run:android` / `npx expo run:ios`) gerekir.
-- Android için ayrı bir derleme alınırsa harita, `app.json` içine eklenecek bir Google Maps anahtarı ister.
+- The project uses **Expo SDK 53**. If the Expo Go app on your phone does not support this version, you need an Expo Go that is compatible with SDK 53 or a development build (`npx expo run:android` / `npx expo run:ios`).
+- In a separate Android build, the map needs a Google Maps key added to `app.json`.
 
 ### Firebase
 
-Bağlantı ayarları [`firebaseConfig.js`](firebaseConfig.js) dosyasındadır. Kendi projenizi kullanmak için bu dosyadaki `firebaseConfig` değerlerini değiştirin; Email/Password girişini, Firestore'u ve Storage'ı açın.
+The connection settings are in [`firebaseConfig.js`](firebaseConfig.js). To use your own project, change the `firebaseConfig` values in this file and turn on Email/Password sign-in, Firestore and Storage.
 
-| Yer | İçerik |
+| Location | Content |
 |---|---|
 | Firestore `Users/{uid}` | `email`, `createdAt`, `fullName`, `emergencyContact`, `healthIssues`, `beaconID`, `wristbandID`, `photoURL` |
-| Firestore `Wristbands/{id}` | `name`, `userID` (bileklik numarası), `ownerID` (kaydı ekleyen kullanıcı) |
-| Storage `profilePictures/{uid}.jpg` | Profil fotoğrafı |
+| Firestore `Wristbands/{id}` | `name`, `userID` (wristband number), `ownerID` (user who added the record) |
+| Storage `profilePictures/{uid}.jpg` | Profile photo |
 
-> **Önemli:** Bu kayıtlar sağlık ve iletişim bilgisi içerir. Firestore ve Storage kuralları, herkesin yalnızca kendi kaydına erişebileceği şekilde ayarlanmalıdır. Uygulamadaki filtre tek başına koruma sağlamaz.
+> **Important:** These records contain health and contact information. The Firestore and Storage rules must be set so that each person can access only their own record. The filter in the app does not provide protection by itself.
 
-## Proje yapısı
+## Project structure
 
 ```text
-app/                    Ekranlar (Expo Router)
-  login.tsx             Giriş
-  SignUp.tsx            Kayıt
-  profileSettings.tsx   Profil düzenleme
-  add-device.tsx        Bileklik ekleme
-  (tabs)/               Profil, harita ve cihazlar sekmeleri
-Components/             Alt menü çubuğu
-constants/              Menü simgeleri
-assets/                 Logo, uygulama simgeleri ve yazı tipi
-docs/images/            README görselleri
-app.json                Uygulama adı, simge ve açılış ekranı ayarları
-firebaseConfig.js       Firebase bağlantısı
+app/                    Screens (Expo Router)
+  login.tsx             Login
+  SignUp.tsx            Sign-up
+  profileSettings.tsx   Edit profile
+  add-device.tsx        Add wristband
+  (tabs)/               Profile, map and devices tabs
+Components/             Bottom tab bar
+constants/              Tab icons
+assets/                 Logo, app icons and font
+docs/images/            README images
+app.json                App name, icon and splash screen settings
+firebaseConfig.js       Firebase connection
 ```
 
-## Teknolojiler
+## Technologies
 
 Expo SDK 53, React Native 0.79, React 19, TypeScript, Expo Router, Firebase (Authentication, Firestore, Storage), react-native-maps, React Native Paper, Reanimated.
 
-## Ekip
+## Team
 
 Ferid Beraa Çoruh, Oğuz Emin Uçarcıoğlu, Görkem Ergen, Alper Dipci, Azat Özer
 
-Danışman: Prof. Dr. Hilal Kazan
+Advisor: Prof. Dr. Hilal Kazan
