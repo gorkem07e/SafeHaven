@@ -29,6 +29,7 @@ export default function LoginScreen() {
         style={styles.input}
         keyboardType="email-address"
         autoCapitalize="none"
+        placeholderTextColor="#888"
       />
 
       <TextInput
@@ -37,6 +38,7 @@ export default function LoginScreen() {
         onChangeText={setPassword}
         style={styles.input}
         secureTextEntry
+        placeholderTextColor="#888"
       />
 
       <View style={styles.rowButtons}>
@@ -61,7 +63,7 @@ export default function LoginScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#CCCCCC' },
 
-  input: { width: '80%', padding: 10, margin: 10, backgroundColor: '#2b3d50', borderRadius: 10, color: '#F4F5FC' },
+  input: { width: '80%', padding: 10, margin: 10, backgroundColor: '#F4F5FC', borderRadius: 10, color: 'black' },
 
   logo: {
     width: 300,             

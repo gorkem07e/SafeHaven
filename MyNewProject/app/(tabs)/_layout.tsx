@@ -24,10 +24,11 @@ export default () => {
                       borderBottomWidth: 1,
                       borderBottomColor: 'transparent',
                     },
+                     headerTitleAlign: 'center',
             }}/>
-            <Tabs.Screen name="map"
+            <Tabs.Screen name="Map"
             options={{
-                title:'map',
+                title:'Map',
 
                     headerTintColor: '#f4F5FC',
                     headerTitleStyle: {
@@ -39,6 +40,7 @@ export default () => {
                       borderBottomWidth: 1,
                       borderBottomColor: 'transparent',
                     },
+                     headerTitleAlign: 'center',
             }} />
             <Tabs.Screen name="MyDevices" 
             options={{
@@ -54,6 +56,7 @@ export default () => {
                       borderBottomWidth: 1,
                       borderBottomColor: 'transparent',
                     },
+                     headerTitleAlign: 'center',
             }}/>
 
         </Tabs>

@@ -1,45 +1,69 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert } from 'react-native';
 import { Provider, FAB } from 'react-native-paper';
 import { router } from 'expo-router';
+import { collection, getDocs, deleteDoc, doc, query, where } from 'firebase/firestore';
+import { getAuth } from 'firebase/auth';
+import { db } from '@/firebaseConfig';
 
 const MyDevices = () => {
-  const [people, setPeople] = useState([
-    { id: '1', name: 'Jesse', surname: 'Pinkman' },
-    { id: '2', name: 'Skylar', surname: 'White' },
-    { id: '3', name: 'Walter Jr.', surname: 'White' },
-    { id: '4', name: 'Saul', surname: 'Goodman' },
-  ]);
+  const [wristbands, setWristbands] = useState([]);
 
-  const removePerson = (id: string) => {
-    setPeople(prev => prev.filter(person => person.id !== id));
+  useEffect(() => {
+    fetchWristbands();
+  }, []);
+
+  const fetchWristbands = async () => {
+    const auth = getAuth();
+    const currentUser = auth.currentUser;
+    if (!currentUser) {
+      setWristbands([]);
+      return;
+    }
+
+    const q = query(
+      collection(db, 'Wristbands'),
+      where('ownerID', '==', currentUser.uid)
+    );
+
+    const snapshot = await getDocs(q);
+    const data = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+    setWristbands(data);
+  };
+
+  const removeWristband = async (id: string) => {
+    try {
+      await deleteDoc(doc(db, 'Wristbands', id));
+      fetchWristbands();
+    } catch (err) {
+      Alert.alert('Hata', 'Wristband silinirken bir sorun oluştu.');
+    }
   };
 
   return (
     <Provider>
       <ScrollView style={styles.container} contentContainerStyle={{ paddingBottom: 200 }}>
         <View style={styles.infoContainer}>
-          {people.map((person, index) => (
-            <View key={person.id} style={styles.card}>
-              <Text style={styles.cardTitle}>Person {index + 1}</Text>
-              <Text style={styles.infoText}>Name: {person.name}</Text>
-              <Text style={styles.infoText}>Surname: {person.surname}</Text>
+          {wristbands.map((wb, index) => (
+            <View key={wb.id} style={styles.card}>
+              <Text style={styles.cardTitle}>Wristband {index + 1}</Text>
+              <Text style={styles.infoText}>İsim: {wb.name}</Text>
+              <Text style={styles.infoText}>Wristband ID: {wb.userID}</Text>
 
-              {/* Remove Button */}
               <TouchableOpacity
                 style={styles.removeButton}
                 onPress={() => {
                   Alert.alert(
-                    'Remove Person',
-                    `Are you sure you want to remove ${person.name} ${person.surname}?`,
+                    'Wristband Sil',
+                    `${wb.name} isimli wristband silinsin mi?`,
                     [
-                      { text: 'Cancel', style: 'cancel' },
-                      { text: 'Remove', style: 'destructive', onPress: () => removePerson(person.id) },
+                      { text: 'İptal', style: 'cancel' },
+                      { text: 'Sil', style: 'destructive', onPress: () => removeWristband(wb.id) },
                     ]
                   );
                 }}
               >
-                <Text style={styles.removeButtonText}>Remove</Text>
+                <Text style={styles.removeButtonText}>Sil</Text>
               </TouchableOpacity>
             </View>
           ))}
@@ -49,13 +73,12 @@ const MyDevices = () => {
       <FAB
         style={styles.fab}
         color="white"
-        label="Add Device"
+        label="Wristband Ekle"
         onPress={() => router.push('/add-device')}
       />
     </Provider>
   );
 };
-
 const styles = StyleSheet.create({
   container: {
     padding: 20,

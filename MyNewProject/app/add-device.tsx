@@ -2,7 +2,6 @@ import {
   View,
   Text,
   TextInput,
-  Button,
   StyleSheet,
   Alert,
   TouchableOpacity,
@@ -10,41 +9,42 @@ import {
 import { useState } from "react";
 import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { addDoc, collection, doc, setDoc } from 'firebase/firestore';
+import { addDoc, collection } from 'firebase/firestore';
 import { db } from "@/firebaseConfig";
+import { getAuth } from "firebase/auth";
 
 export default function AddDeviceScreen() {
   const router = useRouter();
-  const [name, setName] = useState("");
-  const [surname, setSurname] = useState("");
-  const [beaconID, setBeaconID] = useState("");
+  const [deviceName, setDeviceName] = useState("");
+  const [wristbandID, setWristbandID] = useState("");
 
   const handleSubmit = async () => {
-    if (!name || !surname  || !beaconID) {
-      Alert.alert("Please enter both name and surname.");
+    if (!deviceName || !wristbandID) {
+      Alert.alert("Lütfen tüm alanları doldurun.");
       return;
     }
-    const beaconLat = 30 + Math.random() * 2;
-    const beaconLng = 36 + Math.random() * 2;
+
+    const auth = getAuth();
+    const currentUser = auth.currentUser;
+
+    if (!currentUser) {
+      Alert.alert("Giriş yapmış bir kullanıcı bulunamadı.");
+      return;
+    }
 
     try {
-      const beaconRef = await addDoc(collection(db, "Beacons"), {
-        location: {
-          lat: beaconLat,
-          lng: beaconLng,
-        },
-        //TODO: oğuz buraya ne yazcak baksana
-        ownerID:'test-owner',
-      }
-    );
-      Alert.alert("Beacon basarıyla eklendi.");
+      await addDoc(collection(db, "Wristbands"), {
+        name: deviceName,
+        userID: wristbandID,
+        ownerID: currentUser.uid
+      });
+      Alert.alert("Wristband başarıyla eklendi.");
       router.push("/(tabs)/MyDevices");
     } catch (error) {
-      console.error("Beacon veya wristband eklenirken hata:", error);
-      Alert.alert("Please enter both name and surname.");
+      console.error("Wristband eklenirken hata:", error);
+      Alert.alert("Ekleme sırasında bir hata oluştu.");
     }
   };
-
 
   return (
     <View style={styles.container}>
@@ -52,32 +52,25 @@ export default function AddDeviceScreen() {
         <Ionicons name="arrow-back" size={24} color="#bb3a40" />
       </TouchableOpacity>
 
-      <Text style={styles.title}>Add New Person</Text>
+      <Text style={styles.title}>Yeni Wristband Ekle</Text>
 
       <TextInput
         style={styles.input}
-        placeholder="Enter Name"
+        placeholder="Wristband İsmi"
         placeholderTextColor="#888"
-        value={name}
-        onChangeText={setName}
+        value={deviceName}
+        onChangeText={setDeviceName}
       />
       <TextInput
         style={styles.input}
-        placeholder="Enter Surname"
+        placeholder="Wristband ID"
         placeholderTextColor="#888"
-        value={surname}
-        onChangeText={setSurname}
-      />
-      <TextInput
-        style={styles.input}
-        placeholder="Enter Beacon ID"
-        placeholderTextColor="#888"
-        value={beaconID}
-        onChangeText={setBeaconID}
+        value={wristbandID}
+        onChangeText={setWristbandID}
       />
 
       <TouchableOpacity style={styles.saveButton} onPress={handleSubmit}>
-        <Text style={styles.saveButtonText}>Add Device</Text>
+        <Text style={styles.saveButtonText}>Wristband Ekle</Text>
       </TouchableOpacity>
     </View>
   );
@@ -112,7 +105,6 @@ const styles = StyleSheet.create({
     padding: 8,
     zIndex: 10,
   },
-
   saveButton: {
     backgroundColor: "#bb3a40",
     borderRadius: 8,

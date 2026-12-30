@@ -10,7 +10,6 @@ export default function SignUpScreen() {
   const router = useRouter();
   const [name, setName] = useState('');
   const [surname, setSurname] = useState('');
-  const [idNumber, setIdNumber] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
@@ -57,14 +56,6 @@ export default function SignUpScreen() {
         placeholder="Surname"
         value={surname}
         onChangeText={setSurname}
-        style={styles.input}
-        placeholderTextColor="#aaa"
-      />
-      <TextInput
-        placeholder="ID Number"
-        value={idNumber}
-        onChangeText={setIdNumber}
-        keyboardType="numeric"
         style={styles.input}
         placeholderTextColor="#aaa"
       />
@@ -117,11 +108,11 @@ const styles = StyleSheet.create({
   },
 
   input: {
-    backgroundColor: '#2b3d50',
+    backgroundColor: '#F4F5FC',
     borderRadius: 10,
     padding: 12,
     marginBottom: 15,
-    color: '#F4F5FC',
+    color: '#BLACK',
   },
 
   button: {
