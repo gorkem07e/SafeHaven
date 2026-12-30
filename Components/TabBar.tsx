@@ -4,6 +4,7 @@ import { Text, PlatformPressable } from '@react-navigation/elements';
 import { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { Feather } from '@expo/vector-icons';
 import TabBarButton from './TabBarButton';
+import { icon } from '@/constants/icon';
 import { useState } from 'react';
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 
@@ -76,9 +77,9 @@ export function TabBar({ state, descriptors, navigation } : BottomTabBarProps) {
                 onPress={onPress}
                 onLongPress={onLongPress}
                 isFocused={isFocused}
-                routeName={route.name}
+                routeName={route.name as keyof typeof icon}
                 color={isFocused ? '#bb3a40' : 'gray'}
-                label={label}
+                label={typeof label === 'string' ? label : route.name}
             />
 /*
           <PlatformPressable

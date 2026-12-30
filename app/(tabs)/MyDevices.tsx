@@ -6,8 +6,10 @@ import { collection, getDocs, deleteDoc, doc, query, where } from 'firebase/fire
 import { getAuth } from 'firebase/auth';
 import { db } from '@/firebaseConfig';
 
+type Wristband = { id: string; name?: string; userID?: string };
+
 const MyDevices = () => {
-  const [wristbands, setWristbands] = useState([]);
+  const [wristbands, setWristbands] = useState<Wristband[]>([]);
 
   useEffect(() => {
     fetchWristbands();

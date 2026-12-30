@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "MyNewProject",
-    "slug": "MyNewProject",
+    "name": "SafeHaven",
+    "slug": "safehaven",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/SH-Logo.png",
-    "scheme": "myapp",
+    "icon": "./assets/images/icon.png",
+    "scheme": "safehaven",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
@@ -19,21 +19,21 @@
       "MEDIA_LIBRARY"],
        
       "adaptiveIcon": {
-        "foregroundImage": "./assets/images/SafeHavenLogo-Solid.png",
+        "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#24293E"
       }
     },
     "web": {
       "bundler": "metro",
       "output": "static",
-      "favicon": "./assets/images/SH-Logo.png"
+      "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
       "expo-router",
       [
         "expo-splash-screen",
         {
-          "image": "./assets/images/SafeHavenLogo-Solid.png",
+          "image": "./assets/images/splash-icon.png",
           "imageWidth": 200,
           "resizeMode": "contain",
           "backgroundColor": "#24293E"

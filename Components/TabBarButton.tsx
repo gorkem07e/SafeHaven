@@ -4,7 +4,7 @@ import { icon } from '@/constants/icon'
 import Animated, { interpolate, useAnimatedStyle, useSharedValue, withSpring, } from 'react-native-reanimated'
 
 
-const TabBarButton = ({onPress, onLongPress, isFocused, routeName, color, label}:{onPress:() => void , onLongPress:() => void, isFocused:boolean, routeName:keyof typeof icon , color:String, label:String}) => {
+const TabBarButton = ({onPress, onLongPress, isFocused, routeName, color, label}:{onPress:() => void , onLongPress:() => void, isFocused:boolean, routeName:keyof typeof icon , color:string, label:string}) => {
 
   const scale = useSharedValue(0);
 

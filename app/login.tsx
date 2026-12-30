@@ -13,7 +13,7 @@ export default function LoginScreen() {
     try {
       await signInWithEmailAndPassword(auth, email, password);
       router.push('/Profile'); // Başarılı giriş sonrası yönlendirme
-    } catch (error) {
+    } catch (error: any) {
       Alert.alert('Login Failed', error.message);
     }
   };
