@@ -3,16 +3,19 @@ import { TabBar } from "@/Components/TabBar";
 import { Tabs } from "expo-router"
 import { Image } from 'react-native';
 import React from 'react-native';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 
-export default () => {
+export default function TabsLayout() {
+  const { t } = useLanguage();
+
     return(
         <Tabs 
           tabBar={props=> <TabBar {...props}/>}
         >
             <Tabs.Screen name="Profile" 
             options={{
-                title:'Profile',
+                title: t('tabs.profile'),
 
                     headerTintColor: '#f4F5FC',
                     headerTitleStyle: {
@@ -28,7 +31,7 @@ export default () => {
             }}/>
             <Tabs.Screen name="Map"
             options={{
-                title:'Map',
+                title: t('tabs.map'),
 
                     headerTintColor: '#f4F5FC',
                     headerTitleStyle: {
@@ -44,7 +47,7 @@ export default () => {
             }} />
             <Tabs.Screen name="MyDevices" 
             options={{
-                title:'Devices',
+                title: t('tabs.devices'),
 
                     headerTintColor: '#f4F5FC',
                     headerTitleStyle: {

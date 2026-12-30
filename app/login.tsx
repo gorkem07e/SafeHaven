@@ -2,28 +2,36 @@ import React, { useState } from 'react';
 import { View, Text, TextInput, Button, StyleSheet, Image, Linking, TouchableOpacity, Alert } from 'react-native';
 import { useRouter } from 'expo-router';
 import { signInWithEmailAndPassword } from 'firebase/auth';
-import { auth } from '../firebaseConfig'; // doğru yolu ver
+import { auth } from '../firebaseConfig';
+import { LanguageSwitch } from '@/Components/LanguageSwitch';
+import { useLanguage } from '@/i18n/LanguageContext';
+import { getAuthErrorKey } from '@/i18n/authErrors';
 
 export default function LoginScreen() {
   const router = useRouter();
+  const { t } = useLanguage();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
   const handleLogin = async () => {
     try {
       await signInWithEmailAndPassword(auth, email, password);
-      router.push('/Profile'); // Başarılı giriş sonrası yönlendirme
-    } catch (error: any) {
-      Alert.alert('Login Failed', error.message);
+      router.push('/Profile'); // Redirect after a successful login
+    } catch (error) {
+      Alert.alert(t('login.failed'), t(getAuthErrorKey(error)));
     }
   };
 
   return (
     <View style={styles.container}>
+      <View style={styles.languageSwitch}>
+        <LanguageSwitch />
+      </View>
+
       <Image source={require('@/assets/images/SafeHavenLogo-Solid.png')} style={styles.logo} />
 
       <TextInput
-        placeholder="Email"
+        placeholder={t('field.email')}
         value={email}
         onChangeText={setEmail}
         style={styles.input}
@@ -33,7 +41,7 @@ export default function LoginScreen() {
       />
 
       <TextInput
-        placeholder="Password"
+        placeholder={t('field.password')}
         value={password}
         onChangeText={setPassword}
         style={styles.input}
@@ -43,16 +51,16 @@ export default function LoginScreen() {
 
       <View style={styles.rowButtons}>
         <TouchableOpacity style={styles.button} onPress={handleLogin}>
-          <Text style={styles.buttonText}>Login</Text>
+          <Text style={styles.buttonText}>{t('login.submit')}</Text>
         </TouchableOpacity>
 
         <TouchableOpacity style={styles.button} onPress={() => router.push('/SignUp')}>
-          <Text style={styles.buttonText}>Sign Up</Text>
+          <Text style={styles.buttonText}>{t('login.signUp')}</Text>
         </TouchableOpacity>
       </View>
 
       <View style={styles.contactUs}>
-        <Button title="Contact Us" color="grey" onPress={() => Linking.openURL('https://safehaven.com/contactus')} />
+        <Button title={t('login.contactUs')} color="grey" onPress={() => Linking.openURL('https://safehaven.com/contactus')} />
       </View>
     </View>
   );
@@ -90,9 +98,17 @@ const styles = StyleSheet.create({
 
   rowButtons: {
     flexDirection: 'row',
-    
+    justifyContent: 'center',
+    width: '100%',
     marginTop: 50,
     paddingHorizontal: 10,
+  },
+
+  languageSwitch: {
+    position: 'absolute',
+    top: 50,
+    right: 20,
+    zIndex: 10,
   },
 
   contactUs:{

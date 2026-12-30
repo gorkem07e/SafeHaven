@@ -9,9 +9,12 @@ import * as ImagePicker from 'expo-image-picker';
 import * as FileSystem from 'expo-file-system';
 
 import { auth, db, storage } from '@/firebaseConfig';
+import { LanguageSwitch } from '@/Components/LanguageSwitch';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 const Profile = () => {
   const router = useRouter();
+  const { t } = useLanguage();
   const [userInfo, setUserInfo] = useState<any>(null);
   const [loading, setLoading] = useState(true);
 
@@ -35,7 +38,7 @@ const Profile = () => {
       await signOut(auth);
       router.replace('/login');
     } catch (error) {
-      Alert.alert('Hata', 'Çıkış yapılamadı.');
+      Alert.alert(t('common.error'), t('profile.logOutFailed'));
     }
   };
 
@@ -43,14 +46,14 @@ const Profile = () => {
     try {
       const permissionResult = await ImagePicker.requestMediaLibraryPermissionsAsync();
       if (!permissionResult.granted) {
-        Alert.alert('İzin Gerekli', 'Galeriye erişim izni vermelisiniz.');
+        Alert.alert(t('profile.permissionTitle'), t('profile.galleryPermission'));
         return;
       }
   
       const result = await ImagePicker.launchImageLibraryAsync({
         allowsEditing: true,
         quality: 0.7,
-        aspect: [1, 1], // kare görüntü
+        aspect: [1, 1], // square image
         base64: false,
       });
   
@@ -70,16 +73,16 @@ const Profile = () => {
       await updateDoc(doc(db, 'Users', user.uid), { photoURL: downloadURL });
   
       setUserInfo((prev: any) => ({ ...prev, photoURL: downloadURL }));
-      Alert.alert('Başarılı', 'Profil fotoğrafı güncellendi.');
-    } catch (error: any) {
-      console.error('Fotoğraf yükleme hatası:', error);
-      Alert.alert('Hata', error.message || 'Fotoğraf yüklenemedi.');
+      Alert.alert(t('common.success'), t('profile.photoUpdated'));
+    } catch (error) {
+      console.error('Photo upload error:', error);
+      Alert.alert(t('common.error'), t('profile.photoFailed'));
     }
   };
   
 
-  if (loading) return <Text>Loading...</Text>;
-  if (!userInfo) return <Text>No user data found.</Text>;
+  if (loading) return <Text>{t('common.loading')}</Text>;
+  if (!userInfo) return <Text>{t('profile.noData')}</Text>;
 
   return (
     <Provider>
@@ -106,25 +109,29 @@ const Profile = () => {
             style={{ borderColor: '#bb3a40', backgroundColor: '#bb3a40' }}
             labelStyle={{ color: 'white', fontWeight: 'bold' }}
           >
-            Edit Profile
+            {t('profile.edit')}
           </Button>
         </View>
 
         {/* Personal Information */}
         <View style={styles.infoContainer}>
           <View style={styles.card}>
-            <Text style={styles.cardTitle}>Personal Information</Text>
-            <Text style={styles.infoText}>Name: {userInfo.fullName || '-'}</Text>
-            <Text style={styles.infoText}>Emergency Contact: {userInfo.emergencyContact || '-'}</Text>
+            <Text style={styles.cardTitle}>{t('profile.personalInfo')}</Text>
+            <Text style={styles.infoText}>{t('field.name')}: {userInfo.fullName || '-'}</Text>
+            <Text style={styles.infoText}>{t('field.emergencyContact')}: {userInfo.emergencyContact || '-'}</Text>
           </View>
           <View style={styles.card}>
-          <Text style={styles.cardTitle}>Health Information</Text>
-          <Text style={styles.infoText}>Health Issues: {userInfo.healthIssues || '-'}</Text>
+          <Text style={styles.cardTitle}>{t('profile.healthInfo')}</Text>
+          <Text style={styles.infoText}>{t('field.healthIssues')}: {userInfo.healthIssues || '-'}</Text>
           </View>
           <View style={styles.card}>
-          <Text style={styles.cardTitle}>Device Info</Text>
-          <Text style={styles.infoText}>Beacon ID: {userInfo.beaconID || '-'}</Text>
-          <Text style={styles.infoText}>Wristband ID: {userInfo.wristbandID || '-'}</Text>
+          <Text style={styles.cardTitle}>{t('profile.deviceInfo')}</Text>
+          <Text style={styles.infoText}>{t('field.beaconId')}: {userInfo.beaconID || '-'}</Text>
+          <Text style={styles.infoText}>{t('field.wristbandId')}: {userInfo.wristbandID || '-'}</Text>
+          </View>
+          <View style={styles.card}>
+            <Text style={styles.cardTitle}>{t('language.title')}</Text>
+            <LanguageSwitch />
           </View>
         </View>
 
@@ -137,7 +144,7 @@ const Profile = () => {
             labelStyle={{ color: 'white', fontWeight: 'bold' }}
             buttonColor='red'
           >
-            Log Out
+            {t('profile.logOut')}
           </Button>
         </View>
       </ScrollView>

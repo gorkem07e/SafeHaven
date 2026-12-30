@@ -5,10 +5,12 @@ import { router } from 'expo-router';
 import { collection, getDocs, deleteDoc, doc, query, where } from 'firebase/firestore';
 import { getAuth } from 'firebase/auth';
 import { db } from '@/firebaseConfig';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 type Wristband = { id: string; name?: string; userID?: string };
 
 const MyDevices = () => {
+  const { t } = useLanguage();
   const [wristbands, setWristbands] = useState<Wristband[]>([]);
 
   useEffect(() => {
@@ -38,7 +40,7 @@ const MyDevices = () => {
       await deleteDoc(doc(db, 'Wristbands', id));
       fetchWristbands();
     } catch (err) {
-      Alert.alert('Hata', 'Wristband silinirken bir sorun oluştu.');
+      Alert.alert(t('common.error'), t('devices.deleteFailed'));
     }
   };
 
@@ -48,24 +50,24 @@ const MyDevices = () => {
         <View style={styles.infoContainer}>
           {wristbands.map((wb, index) => (
             <View key={wb.id} style={styles.card}>
-              <Text style={styles.cardTitle}>Wristband {index + 1}</Text>
-              <Text style={styles.infoText}>İsim: {wb.name}</Text>
-              <Text style={styles.infoText}>Wristband ID: {wb.userID}</Text>
+              <Text style={styles.cardTitle}>{t('devices.cardTitle', { number: index + 1 })}</Text>
+              <Text style={styles.infoText}>{t('field.name')}: {wb.name}</Text>
+              <Text style={styles.infoText}>{t('field.wristbandId')}: {wb.userID}</Text>
 
               <TouchableOpacity
                 style={styles.removeButton}
                 onPress={() => {
                   Alert.alert(
-                    'Wristband Sil',
-                    `${wb.name} isimli wristband silinsin mi?`,
+                    t('devices.deleteTitle'),
+                    t('devices.deleteConfirm', { name: wb.name ?? '-' }),
                     [
-                      { text: 'İptal', style: 'cancel' },
-                      { text: 'Sil', style: 'destructive', onPress: () => removeWristband(wb.id) },
+                      { text: t('common.cancel'), style: 'cancel' },
+                      { text: t('common.delete'), style: 'destructive', onPress: () => removeWristband(wb.id) },
                     ]
                   );
                 }}
               >
-                <Text style={styles.removeButtonText}>Sil</Text>
+                <Text style={styles.removeButtonText}>{t('common.delete')}</Text>
               </TouchableOpacity>
             </View>
           ))}
@@ -75,7 +77,7 @@ const MyDevices = () => {
       <FAB
         style={styles.fab}
         color="white"
-        label="Wristband Ekle"
+        label={t('devices.add')}
         onPress={() => router.push('/add-device')}
       />
     </Provider>

@@ -16,6 +16,8 @@ Bu depo projenin **mobil uygulamasını** içerir (Expo / React Native). Uygulam
 
 ## Ekran görüntüleri
 
+Görüntüler, dil seçeneği eklenmeden önce alındı.
+
 | Giriş | Kayıt | Yoğunluk haritası | Bina bilgisi | Kişi bilgisi |
 |---|---|---|---|---|
 | <img src="docs/images/giris.jpg" width="160" alt="Giriş ekranı"> | <img src="docs/images/kayit.jpg" width="160" alt="Kayıt ekranı"> | <img src="docs/images/harita.jpg" width="160" alt="Binaların çevresinde yoğunluğa göre renklenen harita"> | <img src="docs/images/harita-bina.jpg" width="160" alt="Haritada bina etiketi"> | <img src="docs/images/harita-kisi.jpg" width="160" alt="Haritada bileklik sahibinin bilgisi"> |
@@ -42,6 +44,7 @@ Aşağıdaki görüntüler örnek verili önceki sürümden. Güncel kodda yerle
   | 0 | Yeşil |
 
 - **Acil arama:** haritadaki zil menüsünden onaylı 112 araması
+- **Dil:** Türkçe ve İngilizce. Uygulama telefonun diliyle açılır; dil, giriş ve profil ekranlarından değiştirilebilir ve seçim hatırlanır
 
 ## Sistem nasıl tasarlandı
 
@@ -62,10 +65,9 @@ Bu, projenin bütün tasarımıdır. Tamamı bu depoda uygulanmış değildir.
 | Çevrimdışı saklama ve eşitleme | Bu depoda yok |
 | Kurtarma ekipleri için web paneli | Bu depoda yok |
 
-Bilinen eksikler:
+Bilinen eksik:
 
 - **Report an Issue** yalnızca bir onay mesajı gösterir, bildirim göndermez.
-- Arayüzde Türkçe ve İngilizce yazılar karışık.
 
 ## Kurulum
 
@@ -104,7 +106,8 @@ app/                    Ekranlar (Expo Router)
   profileSettings.tsx   Profil düzenleme
   add-device.tsx        Bileklik ekleme
   (tabs)/               Profil, harita ve cihazlar sekmeleri
-Components/             Alt menü çubuğu
+Components/             Alt menü çubuğu ve dil düğmesi
+i18n/                   Türkçe ve İngilizce metinler, dil seçimi
 constants/              Menü simgeleri
 assets/                 Logo, uygulama simgeleri ve yazı tipi
 docs/images/            README görselleri

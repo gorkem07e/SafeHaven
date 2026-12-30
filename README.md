@@ -16,6 +16,8 @@ This repository contains the project's **mobile app** (Expo / React Native). The
 
 ## Screenshots
 
+The screenshots were taken before the language option was added.
+
 | Login | Sign up | Density map | Building info | Person info |
 |---|---|---|---|---|
 | <img src="docs/images/giris.jpg" width="160" alt="Login screen"> | <img src="docs/images/kayit.jpg" width="160" alt="Sign-up screen"> | <img src="docs/images/harita.jpg" width="160" alt="Map with areas around buildings colored by density"> | <img src="docs/images/harita-bina.jpg" width="160" alt="Building label on the map"> | <img src="docs/images/harita-kisi.jpg" width="160" alt="Wristband owner's details on the map"> |
@@ -42,6 +44,7 @@ The images below are from an earlier version with sample data. The layout is sim
   | 0 | Green |
 
 - **Emergency call:** call 112, the emergency number in Turkey, from the bell menu on the map, with confirmation
+- **Language:** Turkish and English. The app starts in the phone's language; it can be changed on the login and profile screens, and the choice is remembered
 
 ## How the system was designed
 
@@ -62,10 +65,9 @@ This is the design of the whole project. Not all of it is implemented in this re
 | Offline storage and sync | Not in this repository |
 | Web panel for rescue teams | Not in this repository |
 
-Known gaps:
+Known gap:
 
 - **Report an Issue** only shows a confirmation message; it does not send a report.
-- The interface mixes Turkish and English text.
 
 ## Setup
 
@@ -104,7 +106,8 @@ app/                    Screens (Expo Router)
   profileSettings.tsx   Edit profile
   add-device.tsx        Add wristband
   (tabs)/               Profile, map and devices tabs
-Components/             Bottom tab bar
+Components/             Bottom tab bar and language switch
+i18n/                   Turkish and English texts, language selection
 constants/              Tab icons
 assets/                 Logo, app icons and font
 docs/images/            README images

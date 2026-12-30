@@ -1,5 +1,5 @@
 import { initializeApp } from 'firebase/app';
-import { getAuth } from 'firebase/auth'; // initializeAuth yerine getAuth kullanın
+import { getAuth } from 'firebase/auth'; // Use getAuth instead of initializeAuth
 import { getReactNativePersistence } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 import { getStorage } from 'firebase/storage';
@@ -25,14 +25,13 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 
-// Auth instance'ı al ve kalıcılığı ayarla
-const auth = getAuth(app); // initializeAuth yerine getAuth kullanıldı
+// Get the Auth instance; persistence is set below
+const auth = getAuth(app);
 const db = getFirestore(app);
 const storage = getStorage(app);
 
-// Kalıcılığı ayrı bir adımda ayarla (sadece bir kez çalışmalı)
-// Uygulamanızın başlangıcında veya useEffect içinde çağırabilirsiniz.
-// Ancak direkt burada da çalışır, Metro hatasını gidermek için yeterli olabilir.
+// Set persistence in a separate step so the session survives app restarts.
+// This module is loaded once, so it runs only once.
 auth.setPersistence(getReactNativePersistence(AsyncStorage));
 
 export { app, auth, db, storage };

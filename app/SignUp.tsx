@@ -5,9 +5,12 @@ import { Ionicons } from '@expo/vector-icons';
 import { auth, db } from "../firebaseConfig";
 import { createUserWithEmailAndPassword, prodErrorMap, signInWithEmailAndPassword } from 'firebase/auth'
 import { doc, setDoc } from 'firebase/firestore';
+import { useLanguage } from '@/i18n/LanguageContext';
+import { getAuthErrorKey } from '@/i18n/authErrors';
 
 export default function SignUpScreen() {
   const router = useRouter();
+  const { t } = useLanguage();
   const [name, setName] = useState('');
   const [surname, setSurname] = useState('');
   const [email, setEmail] = useState('');
@@ -15,22 +18,22 @@ export default function SignUpScreen() {
 
   const handleCreateAccount = async () => {
     try {
-      // Kullanıcıyı Firebase Authentication'a kaydet
+      // Register the user with Firebase Authentication
       const userCredential = await createUserWithEmailAndPassword(auth, email, password);
       const user = userCredential.user;
-      console.log("Kullanıcı Kaydı Başarılı:", user);
+      console.log("User registered:", user.uid);
 
-      // Firestore'a kullanıcı bilgilerini kaydet
+      // Save the user's details to Firestore
       await setDoc(doc(db, 'Users', user.uid), {
         fullName: `${name.trim()} ${surname.trim()}`.trim(),
         email: email,
-        createdAt: new Date(), // İsteğe bağlı: Kayıt tarihini ekleyebilirsiniz
+        createdAt: new Date(),
       });
 
       router.replace('/login');
     } catch (err) {
       console.log(err)
-      alert('Sign in failed: ' + err);
+      Alert.alert(t('signUp.failed'), t(getAuthErrorKey(err)));
     }
   }
 
@@ -47,28 +50,28 @@ export default function SignUpScreen() {
 
       {/* 🔐 Input Fields */}
       <TextInput
-        placeholder="Name"
+        placeholder={t('field.name')}
         value={name}
         onChangeText={setName}
         style={styles.input}
         placeholderTextColor="#aaa"
       />
       <TextInput
-        placeholder="Surname"
+        placeholder={t('field.surname')}
         value={surname}
         onChangeText={setSurname}
         style={styles.input}
         placeholderTextColor="#aaa"
       />
       <TextInput
-        placeholder="Email"
+        placeholder={t('field.email')}
         value={email}
         onChangeText={setEmail}
         style={styles.input}
         placeholderTextColor="#aaa"
       />
       <TextInput
-        placeholder="Password"
+        placeholder={t('field.password')}
         value={password}
         onChangeText={setPassword}
         secureTextEntry
@@ -78,7 +81,7 @@ export default function SignUpScreen() {
 
       {/* ✅ Submit Button */}
       <TouchableOpacity style={styles.button} onPress={handleCreateAccount}>
-        <Text style={styles.buttonText}>Create Account</Text>
+        <Text style={styles.buttonText}>{t('signUp.submit')}</Text>
       </TouchableOpacity>
     </View>
   );

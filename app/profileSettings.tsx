@@ -5,9 +5,11 @@ import { auth, db } from '@/firebaseConfig';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 const ProfileSettings = () => {
   const router = useRouter();
+  const { t } = useLanguage();
   const [form, setForm] = useState({
     fullName: '',
     healthIssues: '',
@@ -39,14 +41,14 @@ const ProfileSettings = () => {
 
     try {
       await setDoc(doc(db, 'Users', user.uid), form, { merge: true });
-      Alert.alert('Başarılı', 'Profil bilgileri güncellendi.');
-      router.back(); // geri dön
+      Alert.alert(t('common.success'), t('profile.saved'));
+      router.back();
     } catch (error) {
-      Alert.alert('Hata', 'Profil bilgileri güncellenemedi.');
+      Alert.alert(t('common.error'), t('profile.saveFailed'));
     }
   };
 
-  if (loading) return <Text style={styles.loadingText}>Yükleniyor...</Text>;
+  if (loading) return <Text style={styles.loadingText}>{t('common.loading')}</Text>;
 
   return (
     <Provider>
@@ -60,17 +62,17 @@ const ProfileSettings = () => {
 
           {/* Personal Info */}
           <View style={styles.card}>
-            <Text style={styles.cardTitle}>Personal Information</Text>
+            <Text style={styles.cardTitle}>{t('profile.personalInfo')}</Text>
             <TextInput
               style={styles.input}
-              placeholder="Name"
+              placeholder={t('field.name')}
               value={form.fullName}
               onChangeText={(text) => setForm({ ...form, fullName: text })}
               placeholderTextColor="#999"
             />
             <TextInput
               style={styles.input}
-              placeholder="Emergency Contact"
+              placeholder={t('field.emergencyContact')}
               value={form.emergencyContact}
               onChangeText={(text) => setForm({ ...form, emergencyContact: text })}
               placeholderTextColor="#999"
@@ -79,10 +81,10 @@ const ProfileSettings = () => {
 
           {/* Health Info */}
           <View style={styles.card}>
-            <Text style={styles.cardTitle}>Health Issues</Text>
+            <Text style={styles.cardTitle}>{t('field.healthIssues')}</Text>
             <TextInput
               style={styles.input}
-              placeholder="Health Issues"
+              placeholder={t('field.healthIssues')}
               value={form.healthIssues}
               onChangeText={(text) => setForm({ ...form, healthIssues: text })}
               placeholderTextColor="#999"
@@ -91,17 +93,17 @@ const ProfileSettings = () => {
 
           {/* Device Info */}
           <View style={styles.card}>
-            <Text style={styles.cardTitle}>Device Info</Text>
+            <Text style={styles.cardTitle}>{t('profile.deviceInfo')}</Text>
             <TextInput
               style={styles.input}
-              placeholder="Beacon ID"
+              placeholder={t('field.beaconId')}
               value={form.beaconID}
               onChangeText={(text) => setForm({ ...form, beaconID: text })}
               placeholderTextColor="#999"
             />
             <TextInput
               style={styles.input}
-              placeholder="Wristband ID"
+              placeholder={t('field.wristbandId')}
               value={form.wristbandID}
               onChangeText={(text) => setForm({ ...form, wristbandID: text })}
               placeholderTextColor="#999"
@@ -118,7 +120,7 @@ const ProfileSettings = () => {
             labelStyle={{ color: 'white', fontWeight: 'bold' }}
             buttonColor="#bb3a40"
           >
-            Save Changes
+            {t('profile.save')}
           </Button>
         </View>
       </ScrollView>

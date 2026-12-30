@@ -5,26 +5,28 @@ import * as Location from 'expo-location';
 import { Menu, Button, Provider } from 'react-native-paper';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 export default function MapScreen() {
+  const { t } = useLanguage();
   const [location, setLocation] = useState<Location.LocationObjectCoords | null>(null);
   const [visible, setVisible] = useState(false);
   const [loading, setLoading] = useState(true); // Track loading state
 
   const IOT_DEVICES = [
-    { id: 1, latitude: 36.8975, longitude: 30.7133, title: "Building A" },
-    { id: 2, latitude: 36.8980, longitude: 30.7180, title: "Building B" },
-    { id: 3, latitude: 36.8985, longitude: 30.7200, title: "Building C" },
-    { id: 4, latitude: 36.8990, longitude: 30.7240, title: "Building D" }
+    { id: 1, latitude: 36.8975, longitude: 30.7133, name: "A" },
+    { id: 2, latitude: 36.8980, longitude: 30.7180, name: "B" },
+    { id: 3, latitude: 36.8985, longitude: 30.7200, name: "C" },
+    { id: 4, latitude: 36.8990, longitude: 30.7240, name: "D" }
   ];
 
   const BEACONS = [
   // Existing
   { id: 'b1', latitude: 36.8977, longitude: 30.7140, owner: 'John Doe', phone: '123-456-7890' },
   { id: 'b2', latitude: 36.8991, longitude: 30.7225, owner: 'Jane Smith', phone: '987-654-3210' },
-  { id: 'b3', latitude: 36.8992, longitude: 30.7225, owner: 'George Smith', phone: 'None' },
-  { id: 'b4', latitude: 36.8993, longitude: 30.7225, owner: 'Yusuf Smith', phone: 'None' },
-  { id: 'b5', latitude: 36.8991, longitude: 30.7226, owner: 'Ali Smith', phone: 'None' },
+  { id: 'b3', latitude: 36.8992, longitude: 30.7225, owner: 'George Smith', phone: '' },
+  { id: 'b4', latitude: 36.8993, longitude: 30.7225, owner: 'Yusuf Smith', phone: '' },
+  { id: 'b5', latitude: 36.8991, longitude: 30.7226, owner: 'Ali Smith', phone: '' },
 
   // 🔴 Cluster for Building D (16 beacons)
   { id: 'd1', latitude: 36.8990, longitude: 30.7240, owner: 'Decoy D1', phone: '' },
@@ -93,7 +95,7 @@ export default function MapScreen() {
       try {
         let { status } = await Location.requestForegroundPermissionsAsync();
         if (status !== 'granted') {
-          Alert.alert('Permission Denied', 'Enable location permissions from settings.');
+          Alert.alert(t('map.permissionTitle'), t('map.permissionMessage'));
           setLoading(false);
           return;
         }
@@ -101,7 +103,7 @@ export default function MapScreen() {
         let userLocation = await Location.getCurrentPositionAsync({});
         setLocation(userLocation.coords);
       } catch (error) {
-        Alert.alert('Error', 'Failed to get location.');
+        Alert.alert(t('common.error'), t('map.locationFailed'));
       } finally {
         setLoading(false);
       }
@@ -134,7 +136,7 @@ export default function MapScreen() {
           {location && (
             <Marker
               coordinate={{ latitude: location.latitude, longitude: location.longitude }}
-              title="You are here"
+              title={t('map.youAreHere')}
               pinColor="blue"
             />
           )}
@@ -155,7 +157,7 @@ export default function MapScreen() {
               <React.Fragment key={`device-${device.id}`}>
                 <Marker
                   coordinate={{ latitude: device.latitude, longitude: device.longitude }}
-                  title={device.title}
+                  title={t('map.building', { name: device.name })}
                   image={require('@/assets/images/house_user_icon.png')}
                 />
                 <Circle
@@ -173,15 +175,15 @@ export default function MapScreen() {
             <Marker
               key={beacon.id}
               coordinate={{ latitude: beacon.latitude, longitude: beacon.longitude }}
-              title={`Beacon - ${beacon.owner}`}
+              title={t('map.beacon', { owner: beacon.owner })}
               image={require('@/assets/images/location-icon.png')}
               icon={require('@/assets/images/location-icon.png')}
               
             >
               <Callout>
                 <View>
-                  <Text>Owner: {beacon.owner}</Text>
-                  <Text>Phone: {beacon.phone}</Text>
+                  <Text>{t('map.owner')}: {beacon.owner}</Text>
+                  <Text>{t('map.phone')}: {beacon.phone || '-'}</Text>
                 </View>
               </Callout>
             </Marker>
@@ -211,21 +213,21 @@ export default function MapScreen() {
           <Menu.Item
             onPress={() => {
               Alert.alert(
-                'Emergency Call',
-                'Do you want to call emergency services (112)?',
+                t('map.emergencyCall'),
+                t('map.emergencyConfirm'),
                 [
-                  { text: 'Cancel', style: 'cancel' },
+                  { text: t('common.cancel'), style: 'cancel' },
                   {
-                    text: 'Call',
+                    text: t('map.call'),
                     onPress: () => Linking.openURL('tel:112'),
                     style: 'destructive',
                   },
                 ]
               );
             }}
-            title="Emergency Call"
+            title={t('map.emergencyCall')}
           />
-          <Menu.Item onPress={() => Alert.alert('Report an Issue', 'Issue reported successfully.')} title="Report an Issue" />
+          <Menu.Item onPress={() => Alert.alert(t('map.reportIssue'), t('map.issueReported'))} title={t('map.reportIssue')} />
         </Menu>
       </View>
     </Provider>

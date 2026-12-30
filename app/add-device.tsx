@@ -12,15 +12,17 @@ import { Ionicons } from "@expo/vector-icons";
 import { addDoc, collection } from 'firebase/firestore';
 import { db } from "@/firebaseConfig";
 import { getAuth } from "firebase/auth";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 export default function AddDeviceScreen() {
   const router = useRouter();
+  const { t } = useLanguage();
   const [deviceName, setDeviceName] = useState("");
   const [wristbandID, setWristbandID] = useState("");
 
   const handleSubmit = async () => {
     if (!deviceName || !wristbandID) {
-      Alert.alert("Lütfen tüm alanları doldurun.");
+      Alert.alert(t('addDevice.fillAll'));
       return;
     }
 
@@ -28,7 +30,7 @@ export default function AddDeviceScreen() {
     const currentUser = auth.currentUser;
 
     if (!currentUser) {
-      Alert.alert("Giriş yapmış bir kullanıcı bulunamadı.");
+      Alert.alert(t('addDevice.noUser'));
       return;
     }
 
@@ -38,11 +40,11 @@ export default function AddDeviceScreen() {
         userID: wristbandID,
         ownerID: currentUser.uid
       });
-      Alert.alert("Wristband başarıyla eklendi.");
+      Alert.alert(t('addDevice.added'));
       router.push("/(tabs)/MyDevices");
     } catch (error) {
-      console.error("Wristband eklenirken hata:", error);
-      Alert.alert("Ekleme sırasında bir hata oluştu.");
+      console.error("Error adding wristband:", error);
+      Alert.alert(t('addDevice.failed'));
     }
   };
 
@@ -52,25 +54,25 @@ export default function AddDeviceScreen() {
         <Ionicons name="arrow-back" size={24} color="#bb3a40" />
       </TouchableOpacity>
 
-      <Text style={styles.title}>Yeni Wristband Ekle</Text>
+      <Text style={styles.title}>{t('addDevice.title')}</Text>
 
       <TextInput
         style={styles.input}
-        placeholder="Wristband İsmi"
+        placeholder={t('addDevice.name')}
         placeholderTextColor="#888"
         value={deviceName}
         onChangeText={setDeviceName}
       />
       <TextInput
         style={styles.input}
-        placeholder="Wristband ID"
+        placeholder={t('field.wristbandId')}
         placeholderTextColor="#888"
         value={wristbandID}
         onChangeText={setWristbandID}
       />
 
       <TouchableOpacity style={styles.saveButton} onPress={handleSubmit}>
-        <Text style={styles.saveButtonText}>Wristband Ekle</Text>
+        <Text style={styles.saveButtonText}>{t('devices.add')}</Text>
       </TouchableOpacity>
     </View>
   );
